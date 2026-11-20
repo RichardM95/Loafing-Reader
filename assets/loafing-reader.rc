@@ -1,8 +1,8 @@
 #pragma code_page(65001)
 1 ICON "assets/loafing-reader.ico"
 1 VERSIONINFO
-FILEVERSION 0,1,0,0
-PRODUCTVERSION 0,1,0,0
+FILEVERSION 0,2,0,0
+PRODUCTVERSION 0,2,0,0
 FILEOS 0x40004L
 FILETYPE 0x1L
 BEGIN
@@ -12,11 +12,11 @@ BEGIN
     BEGIN
       VALUE "CompanyName", "扯蛋虾米\0"
       VALUE "FileDescription", "Loafing Reader\0"
-      VALUE "FileVersion", "0.1.0\0"
+      VALUE "FileVersion", "0.2.0\0"
       VALUE "InternalName", "Loafing Reader\0"
       VALUE "OriginalFilename", "LoafingReader.exe\0"
       VALUE "ProductName", "Loafing Reader\0"
-      VALUE "ProductVersion", "0.1.0\0"
+      VALUE "ProductVersion", "0.2.0\0"
       VALUE "Comments", "制作者：扯蛋虾米\0"
     END
   END

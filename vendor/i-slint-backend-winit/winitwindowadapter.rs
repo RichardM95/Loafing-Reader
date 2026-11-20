@@ -1321,6 +1321,12 @@ impl WinitWindowAdapter {
             }
 
             WinitWindowEvent::KeyboardInput { event, is_synthetic, .. } => {
+                // Windows can forward keys already handled by the IME alongside Ime::Commit.
+                #[cfg(target_os = "windows")]
+                if event.logical_key == winit::keyboard::NamedKey::Process {
+                    return Ok(());
+                }
+
                 let key_code = event.logical_key.clone();
                 // For now: Match Qt's behavior of mapping command to control and control to meta (LWin/RWin).
                 let swap_cmd_ctrl = i_slint_core::is_apple_platform();

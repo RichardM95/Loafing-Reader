@@ -1,14 +1,14 @@
 # Loafing Reader
 
-Windows 本地 TXT／EPUB 悬浮阅读器，使用 Rust 编写，面向 Windows 7 SP1 至 Windows 11，提供 32 位和 64 位免安装包。Win7 SP1 已由用户实机验证通过。
+Loafing Reader 是一款 Windows 悬浮阅读器，支持本地 TXT 和 EPUB，提供 32 位和 64 位免安装版。
 
-**制作者：扯蛋虾米 · 版本号：0.1**
+**制作者：扯蛋虾米 · 版本号：0.2**
 
 [GitHub 仓库](https://github.com/RichardM95/Loafing-Reader) · [Releases](https://github.com/RichardM95/Loafing-Reader/releases)
 
 ## 下载与使用
 
-1. 下载 [64 位版](https://github.com/RichardM95/Loafing-Reader/releases/download/v0.1.0/Loafing-Reader-win64.zip) 或 [32 位版](https://github.com/RichardM95/Loafing-Reader/releases/download/v0.1.0/Loafing-Reader-win32.zip)。Win11 使用 64 位版，其他版本请按系统位数选择。
+1. 在 [Releases](https://github.com/RichardM95/Loafing-Reader/releases) 下载免安装版。Win11 使用 64 位版，其他版本请按系统位数选择。
 2. 解压后运行 `LoafingReader.exe`，在“阅读”页点击“打开小说”，或从“最近阅读”继续。
 3. 关闭设置窗口只会隐藏它；从托盘“系统设置”重新打开，从托盘“退出”完整关闭程序。
 
@@ -45,7 +45,7 @@ EPUB 2／3 按书内顺序提取正文，使用软件的字体与排版设置。
 
 ## 数据与备份
 
-设置、阅读进度和导入字体保存在 `%APPDATA%\Thief-Reader`，备份时复制整个目录即可。目录保留旧名以兼容已有数据；也可通过 `THIEF_READER_DATA` 环境变量指定其他保存位置。
+设置、阅读进度和导入字体默认保存在 `%APPDATA%\Loafing-Reader`，备份时复制整个目录即可。升级后首次启动时，如果新目录尚不存在，旧版默认目录会自动迁移。可用 `LOAFING_READER_DATA` 环境变量指定保存位置，旧版环境变量也继续兼容。
 
 ## 从源码构建
 

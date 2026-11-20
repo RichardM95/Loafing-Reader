@@ -95,7 +95,7 @@ pub fn chapters(text: &str, rule: Option<&str>) -> Result<Vec<Chapter>, String> 
         .map(Regex::new)
         .transpose()
         .map_err(|e| e.to_string())?;
-    let normal = Regex::new(r"(?i)^(?:正文\s*)?(?:第\s*[0-9０-９零〇○一二两兩三四五六七八九十百千万萬亿億壹贰貳叁參肆伍陆陸柒捌玖拾佰仟]+\s*[章回节節卷部篇集话話]|(?:chapter|part|book|volume)\s+(?:[0-9]+|[ivxlcdm]+)\b|(?:序章|序言|楔子|引子|前言|尾声|尾聲|后记|後記|番外)(?:$|[\s：:（(]))").unwrap();
+    let normal = Regex::new(r"(?i)^(?:正文\s*)?(?:第\s*[0-9０-９零〇○一二两兩三四五六七八九十百千万萬亿億壹贰貳叁參肆伍陆陸柒捌玖拾佰仟]+\s*[章回节節卷部篇集话話]|(?:chapter|part|book|volume)\s+(?:[0-9]+|[ivxlcdm]+)\b|ep\.[0-9]+(?:\s|$)|(?:序章|序言|楔子|引子|前言|尾声|尾聲|后记|後記|番外)(?:$|[\s：:（(]))").unwrap();
     let volume = Regex::new(r"(?i)^(?:第\s*\S+?\s*[卷部篇]|(?:part|book|volume)\s)").unwrap();
     let mut out = Vec::new();
     let mut offset = 0;

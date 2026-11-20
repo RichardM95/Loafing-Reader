@@ -59,11 +59,11 @@ try {
             Copy-Item -LiteralPath vendor/windows-core/license-apache-2.0 -Destination (Join-Path $stage 'licenses/windows-core-Apache-2.0.txt')
             Copy-Item -LiteralPath licenses/EPUB-Dependencies.txt -Destination (Join-Path $stage 'licenses')
             $usage=@"
-Loafing Reader 0.1 · 制作者：扯蛋虾米
-适用于 Win7 SP1 至 Win11；Win7 SP1 已由用户反馈实机验证通过。此包为 $bit 位。
+Loafing Reader 0.2 · 制作者：扯蛋虾米
+适用于 Win7 SP1 至 Win11。此包为 $bit 位。
 运行 LoafingReader.exe 打开 TXT 或未加密的 EPUB 文字书籍。关闭设置窗口只会隐藏它。
 完整退出：托盘“退出”；窗口找回：托盘“找回窗口”或 Ctrl+Alt+R。
-配置、阅读进度和字体位于 %APPDATA%\Thief-Reader。
+配置、阅读进度和字体默认位于 %APPDATA%\Loafing-Reader。
 更新前先通过托盘退出旧版，再解压替换文件。
 GitHub：https://github.com/RichardM95/Loafing-Reader
 欢迎点一个 Star 支持作者。

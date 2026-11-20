@@ -1069,7 +1069,8 @@ impl Drop for InstanceGuard {
 }
 pub fn single_instance() -> Result<Option<InstanceGuard>> {
     unsafe {
-        let key = blake3::hash(crate::settings::data_dir().to_string_lossy().as_bytes()).to_hex();
+        let directory = crate::settings::instance_data_dir();
+        let key = blake3::hash(directory.to_string_lossy().as_bytes()).to_hex();
         let name = wide(&format!("Local\\ThiefReader.{key}"));
         let mutex =
             windows::Win32::System::Threading::CreateMutexW(None, false, PCWSTR(name.as_ptr()))?;

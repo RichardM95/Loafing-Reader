@@ -117,20 +117,73 @@ impl Default for Settings {
         }
     }
 }
-pub fn data_dir() -> PathBuf {
-    std::env::var_os("THIEF_READER_DATA")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            PathBuf::from(std::env::var_os("APPDATA").unwrap_or_default()).join("Thief-Reader")
-        })
+const DATA_DIR_NAME: &str = "Loafing-Reader";
+const LEGACY_DATA_DIR_NAME: &str = "Thief-Reader";
+
+fn app_data() -> PathBuf {
+    PathBuf::from(std::env::var_os("APPDATA").unwrap_or_default())
 }
+
+fn data_override() -> Option<PathBuf> {
+    std::env::var_os("LOAFING_READER_DATA")
+        .or_else(|| std::env::var_os("THIEF_READER_DATA"))
+        .map(PathBuf::from)
+}
+
+pub fn data_dir() -> PathBuf {
+    data_override().unwrap_or_else(|| app_data().join(DATA_DIR_NAME))
+}
+
+pub(crate) fn instance_data_dir() -> PathBuf {
+    let dir = data_dir();
+    let root = app_data();
+    if dir == root.join(DATA_DIR_NAME) {
+        // Share the old profile's mutex so an older running copy cannot race the move.
+        root.join(LEGACY_DATA_DIR_NAME)
+    } else {
+        dir
+    }
+}
+
+/// Called after taking the profile's instance mutex.
+pub fn prepare_data_dir() -> Result<PathBuf, String> {
+    if let Some(dir) = data_override() {
+        return Ok(dir);
+    }
+    let root = app_data();
+    let directory = root.join(DATA_DIR_NAME);
+    let legacy = root.join(LEGACY_DATA_DIR_NAME);
+    let migrate = || -> std::io::Result<()> {
+        if !directory.try_exists()? && legacy.is_dir() {
+            std::fs::rename(&legacy, &directory)?;
+        }
+        Ok(())
+    };
+    migrate().map_err(|e| format!("无法迁移旧版数据目录：{e}"))?;
+    Ok(directory)
+}
+
 pub fn load(dir: &Path) -> Result<Settings, String> {
     let path = dir.join("settings.json");
     if !path.exists() {
         return Ok(Settings::default());
     }
     let data = std::fs::read(&path).map_err(|e| e.to_string())?;
-    serde_json::from_slice(&data).map_err(|e| format!("配置文件读取失败 {}，原文件保留", e))
+    let mut settings: Settings =
+        serde_json::from_slice(&data).map_err(|e| format!("配置文件读取失败 {}，原文件保留", e))?;
+    let root = app_data();
+    if dir == root.join(DATA_DIR_NAME) {
+        let legacy_fonts = root.join(LEGACY_DATA_DIR_NAME).join("fonts");
+        for font in &mut settings.fonts {
+            if let Ok(relative) = Path::new(font).strip_prefix(&legacy_fonts) {
+                let moved = dir.join("fonts").join(relative);
+                if moved.is_file() {
+                    *font = moved.to_string_lossy().into_owned();
+                }
+            }
+        }
+    }
+    Ok(settings)
 }
 pub fn save(dir: &Path, settings: &Settings) -> Result<(), String> {
     std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;

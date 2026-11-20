@@ -45,7 +45,7 @@ fn strings(values: impl IntoIterator<Item = String>) -> ModelRc<SharedString> {
 }
 impl Controller {
     pub fn new(ui: slint::Weak<AppWindow>) -> Result<Self, String> {
-        let directory = settings::data_dir();
+        let directory = settings::prepare_data_dir()?;
         let settings = settings::load(&directory)?;
         let reader = Reader::new(settings.rect).map_err(|e| e.to_string())?;
         let mut engine = TextEngine::new().map_err(|e| e.to_string())?;
