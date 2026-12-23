@@ -2,17 +2,26 @@
 
 Loafing Reader 是一款 Windows 悬浮阅读器，支持本地 TXT 和 EPUB，提供 32 位和 64 位免安装版。
 
-**制作者：扯蛋虾米 · 版本号：0.2**
+**制作者：扯蛋虾米 · 版本号：0.2.0**
 
 [GitHub 仓库](https://github.com/RichardM95/Loafing-Reader) · [Releases](https://github.com/RichardM95/Loafing-Reader/releases)
 
 ## 下载与使用
 
-1. 在 [Releases](https://github.com/RichardM95/Loafing-Reader/releases) 下载免安装版。Win11 使用 64 位版，其他版本请按系统位数选择。
+| 系统 | v0.2.0 免安装包 |
+| --- | --- |
+| Windows 11 或其他 64 位 Windows | [下载 64 位版](https://github.com/RichardM95/Loafing-Reader/releases/download/v0.2.0/Loafing-Reader-win64.zip) |
+| 32 位 Windows | [下载 32 位版](https://github.com/RichardM95/Loafing-Reader/releases/download/v0.2.0/Loafing-Reader-win32.zip) |
+
+1. 按系统位数下载上方 ZIP。升级前请在系统托盘中选择“退出”，再替换旧版文件。
 2. 解压后运行 `LoafingReader.exe`，在“阅读”页点击“打开小说”，或从“最近阅读”继续。
 3. 关闭设置窗口只会隐藏它；从托盘“系统设置”重新打开，从托盘“退出”完整关闭程序。
 
-更新时先通过托盘退出旧版，再解压替换文件。设置、阅读进度和导入字体会保留。
+## v0.2.0 更新内容
+
+- TXT 目录新增对 `EP.01 序幕`、`ep.2` 等章节标题的识别。
+- 修复 Windows 输入法已处理的按键可能被重复响应的问题。
+- 升级时自动迁移旧版默认数据目录，并更新已导入字体的路径。使用默认目录时，新旧版本共用单实例限制，避免同时写入阅读进度。
 
 ## 功能与设置
 
@@ -45,7 +54,11 @@ EPUB 2／3 按书内顺序提取正文，使用软件的字体与排版设置。
 
 ## 数据与备份
 
-设置、阅读进度和导入字体默认保存在 `%APPDATA%\Loafing-Reader`，备份时复制整个目录即可。升级后首次启动时，如果新目录尚不存在，旧版默认目录会自动迁移。可用 `LOAFING_READER_DATA` 环境变量指定保存位置，旧版环境变量也继续兼容。
+设置、阅读进度和导入字体默认保存在 `%APPDATA%\Loafing-Reader`。备份时先退出程序，再复制整个目录。
+
+从 v0.1.0 升级时，如果新目录尚不存在，程序会把 `%APPDATA%\Thief-Reader` 重命名为 `%APPDATA%\Loafing-Reader`。如果两个目录都存在，程序使用新目录，旧目录保持原样。
+
+可用环境变量 `LOAFING_READER_DATA` 指定数据目录，也兼容旧变量 `THIEF_READER_DATA`。同时设置时优先使用前者。指定目录后，程序会跳过自动迁移。
 
 ## 从源码构建
 
