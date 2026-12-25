@@ -1,0 +1,176 @@
+{
+  "name": "loafing-reader",
+  "displayName": "Loafing Reader · 摸鱼阅读",
+  "description": "本地 TXT 和 EPUB 阅读器，支持状态栏和三种编辑器注释显示。",
+  "publisher": "loafing-reader-local",
+  "version": "0.1.2",
+  "icon": "media/loafing-reader.png",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "esbuild src/extension.ts src/worker.ts --bundle --platform=node --target=node20 --external:vscode --outdir=dist --legal-comments=eof --metafile=dist/meta.json && node scripts/notices.cjs",
+    "test": "npm run check && npm run build && node --test test/unit.cjs",
+    "vscode:prepublish": "npm run check && npm run build",
+    "pack": "vsce package --no-dependencies --allow-missing-repository"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "loafing.shelf",
+        "title": "书架与导入",
+        "category": "Loafing Reader"
+      },
+      {
+        "command": "loafing.prev",
+        "title": "上一页",
+        "category": "Loafing Reader"
+      },
+      {
+        "command": "loafing.next",
+        "title": "下一页",
+        "category": "Loafing Reader"
+      },
+      {
+        "command": "loafing.hide",
+        "title": "完全隐藏 / 恢复",
+        "category": "Loafing Reader"
+      },
+      {
+        "command": "loafing.chapter",
+        "title": "章节目录",
+        "category": "Loafing Reader"
+      },
+      {
+        "command": "loafing.search",
+        "title": "全文搜索",
+        "category": "Loafing Reader"
+      },
+      {
+        "command": "loafing.jump",
+        "title": "跳转到百分比",
+        "category": "Loafing Reader"
+      },
+      {
+        "command": "loafing.auto",
+        "title": "自动翻页 / 暂停",
+        "category": "Loafing Reader"
+      },
+      {
+        "command": "loafing.mode",
+        "title": "切换显示模式",
+        "category": "Loafing Reader"
+      },
+      {
+        "command": "loafing.encoding",
+        "title": "重新选择 TXT 编码",
+        "category": "Loafing Reader"
+      },
+      {
+        "command": "loafing.close",
+        "title": "关闭阅读",
+        "category": "Loafing Reader"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "loafing.shelf",
+        "key": "alt+shift+b",
+        "when": "!inQuickOpen"
+      },
+      {
+        "command": "loafing.prev",
+        "key": "alt+shift+j",
+        "when": "loafing.visible && !inQuickOpen && !inputFocus || loafing.visible && editorTextFocus && !inQuickOpen"
+      },
+      {
+        "command": "loafing.next",
+        "key": "alt+shift+k",
+        "when": "loafing.visible && !inQuickOpen && !inputFocus || loafing.visible && editorTextFocus && !inQuickOpen"
+      },
+      {
+        "command": "loafing.hide",
+        "key": "alt+shift+h",
+        "when": "loafing.active"
+      }
+    ],
+    "configuration": {
+      "title": "Loafing Reader",
+      "properties": {
+        "loafing.mode": {
+          "type": "string",
+          "enum": [
+            "status",
+            "fixed",
+            "cursor",
+            "multi"
+          ],
+          "enumDescriptions": [
+            "状态栏",
+            "固定可视行",
+            "跟随光标",
+            "多行注释"
+          ],
+          "default": "status",
+          "description": "阅读位置",
+          "scope": "application"
+        },
+        "loafing.length": {
+          "type": "integer",
+          "default": 24,
+          "minimum": 4,
+          "maximum": 120,
+          "description": "每行最多显示的字符数",
+          "scope": "application"
+        },
+        "loafing.row": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "从顶部开始的可见行号",
+          "scope": "application"
+        },
+        "loafing.lines": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 2,
+          "maximum": 10,
+          "description": "多行模式行数",
+          "scope": "application"
+        },
+        "loafing.seconds": {
+          "type": "integer",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 600,
+          "description": "自动翻页间隔（秒）",
+          "scope": "application"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "domhandler": "^5.0.3",
+    "iconv-lite": "^0.7.0",
+    "fflate": "^0.8.2",
+    "htmlparser2": "^10.0.0",
+    "domutils": "^3.2.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/vscode": "1.95.0",
+    "@vscode/vsce": "^3.6.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0",
+    "prettier": "^3.6.0"
+  }
+}

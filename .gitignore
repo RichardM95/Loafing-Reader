@@ -1,5 +1,5 @@
 # Build output, packages, and local toolchain
-/target/
+target/
 dist/
 node_modules/
 coverage/
@@ -7,20 +7,17 @@ coverage/
 *.zip
 *.7z
 *.tsbuildinfo
-/.tools/
+.tools/
 
-# Local documentation, tests, and development helpers
-/docs/*
-!/docs/windows.md
+# Local tests and development helpers
 test/
 tests/
 __tests__/
 .test-*/
 .vscode-test*/
-/Thief-Book-VSCode-master/
-/examples/
-/tools/
-/.cargo/config.toml
+/desktop/examples/
+/desktop/tools/
+/desktop/.cargo/config.toml
 
 # Local CodeGraph indexes
 /.codegraph/

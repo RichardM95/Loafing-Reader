@@ -1,0 +1,8 @@
+**/*
+!dist/extension.js
+!dist/worker.js
+!media/loafing-reader.png
+!package.json
+!README.md
+!LICENSE
+!THIRD_PARTY.txt

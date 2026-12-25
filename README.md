@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/loafing-reader.png" width="112" alt="Loafing Reader 书本图标">
+  <img src="desktop/assets/loafing-reader.png" width="112" alt="Loafing Reader 书本图标">
 </p>
 
 <h1 align="center">Loafing Reader · 摸鱼阅读</h1>
@@ -28,7 +28,7 @@ Loafing Reader 可以直接打开电脑里的 **TXT 和 EPUB**。换一本书读
 | 正文显示在哪儿 | 可移动的置顶悬浮窗，支持调节字体和透明度 | 底部状态栏、固定可视行、光标行尾或多行注释 |
 | 怎么开始 | 解压后运行 `LoafingReader.exe` | 安装 VSIX，按 `Alt+Shift+B` 打开书架 |
 | 老板键 | `Ctrl+Alt+M`，支持全局快捷键 | `Alt+Shift+H`，在 VS Code 内使用 |
-| 使用说明 | [Windows 桌面版指南](docs/windows.md) | [VS Code 插件版指南](vscode-extension/README.md) |
+| 使用说明 | [Windows 桌面版指南](desktop/README.md) | [VS Code 插件版指南](vscode-extension/README.md) |
 
 两个版本可独立使用，**书架和阅读进度分别保存**。在 macOS 上使用插件时，快捷键中的 `Alt` 对应 `Option`。
 
@@ -36,7 +36,7 @@ Loafing Reader 可以直接打开电脑里的 **TXT 和 EPUB**。换一本书读
 
 下载页面顶部的免安装包，解压后运行 `LoafingReader.exe`，打开「阅读」→「打开小说」。想让文字融入桌面，可以在「外观」里分别调整文字和背景的透明度，再点击「应用更改」。
 
-[查看安装、快捷键、窗口找回与进度备份](docs/windows.md)
+[查看安装、快捷键、窗口找回与进度备份](desktop/README.md)
 
 ### VS Code 插件版 · v0.1.2
 
@@ -50,5 +50,5 @@ Loafing Reader 可以直接打开电脑里的 **TXT 和 EPUB**。换一本书读
 
 制作者：扯蛋虾米
 
-- [项目许可](LICENSE) · [Slint 许可](licenses/Slint-License.md) · [EPUB 解析依赖](licenses/EPUB-Dependencies.txt)
+- [项目许可](LICENSE) · [Slint 许可](desktop/licenses/Slint-License.md) · [EPUB 解析依赖](desktop/licenses/EPUB-Dependencies.txt)
 - 桌面版参考 [Thief](https://github.com/cteamx/Thief/tree/4.0.0)，插件版参考 [Thief Book](https://github.com/cteamx/Thief-Book-VSCode)。
