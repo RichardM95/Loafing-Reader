@@ -1,89 +1,54 @@
-# Loafing Reader
+<p align="center">
+  <img src="assets/loafing-reader.png" width="112" alt="Loafing Reader 书本图标">
+</p>
 
-Loafing Reader 是一款 Windows 悬浮阅读器，支持本地 TXT 和 EPUB，提供 32 位和 64 位免安装版。
+<h1 align="center">Loafing Reader · 摸鱼阅读</h1>
 
-**制作者：扯蛋虾米 · 版本号：0.2.0**
+<p align="center">把正在读的那一段，放在桌面一角或 VS Code 底部。</p>
 
-[GitHub 仓库](https://github.com/RichardM95/Loafing-Reader) · [Releases](https://github.com/RichardM95/Loafing-Reader/releases)
+<p align="center">
+  <a href="https://github.com/RichardM95/Loafing-Reader/releases/download/v0.2.0/Loafing-Reader-win64.zip">下载 Windows 64 位版</a> ·
+  <a href="https://github.com/RichardM95/Loafing-Reader/releases/download/v0.2.0/Loafing-Reader-win32.zip">下载 Windows 32 位版</a> ·
+  <a href="https://github.com/RichardM95/Loafing-Reader/releases">全部版本</a>
+</p>
 
-## 下载与使用
+## Loafing Reader 能做什么？
 
-| 系统 | v0.2.0 免安装包 |
-| --- | --- |
-| Windows 11 或其他 64 位 Windows | [下载 64 位版](https://github.com/RichardM95/Loafing-Reader/releases/download/v0.2.0/Loafing-Reader-win64.zip) |
-| 32 位 Windows | [下载 32 位版](https://github.com/RichardM95/Loafing-Reader/releases/download/v0.2.0/Loafing-Reader-win32.zip) |
+Loafing Reader 可以直接打开电脑里的 **TXT 和 EPUB**。换一本书读，回来时仍能接着上次的位置往下看。
 
-1. 按系统位数下载上方 ZIP。升级前请在系统托盘中选择“退出”，再替换旧版文件。
-2. 解压后运行 `LoafingReader.exe`，在“阅读”页点击“打开小说”，或从“最近阅读”继续。
-3. 关闭设置窗口只会隐藏它；从托盘“系统设置”重新打开，从托盘“退出”完整关闭程序。
+- **找回读到的地方**　从章节目录选章，或搜一句记得的原文。
+- **按自己的节奏读**　手动翻页，也可以设置自动翻页间隔。
+- **随时隐藏**　按一下老板键，正文隐藏，自动翻页暂停。再按一次回到原处。
 
-## v0.2.0 更新内容
+## 选哪个版本？
 
-- TXT 目录新增对 `EP.01 序幕`、`ep.2` 等章节标题的识别。
-- 修复 Windows 输入法已处理的按键可能被重复响应的问题。
-- 升级时自动迁移旧版默认数据目录，并更新已导入字体的路径。使用默认目录时，新旧版本共用单实例限制，避免同时写入阅读进度。
+| | Windows 桌面版 | VS Code 插件版 |
+| --- | --- | --- |
+| 适合什么时候用 | 想在浏览器、文档等窗口上方看书 | 想在写代码时读几行，少切换窗口 |
+| 正文显示在哪儿 | 可移动的置顶悬浮窗，支持调节字体和透明度 | 底部状态栏、固定可视行、光标行尾或多行注释 |
+| 怎么开始 | 解压后运行 `LoafingReader.exe` | 安装 VSIX，按 `Alt+Shift+B` 打开书架 |
+| 老板键 | `Ctrl+Alt+M`，支持全局快捷键 | `Alt+Shift+H`，在 VS Code 内使用 |
+| 使用说明 | [Windows 桌面版指南](docs/windows.md) | [VS Code 插件版指南](vscode-extension/README.md) |
 
-## 功能与设置
+两个版本可独立使用，**书架和阅读进度分别保存**。在 macOS 上使用插件时，快捷键中的 `Alt` 对应 `Option`。
 
-- **悬浮阅读**：无边框置顶，文字与背景分别调节透明度；根据窗口高度自动显示一行或多行，保留原文换行。
-- **目录与搜索**：自动识别 TXT 章节，读取 EPUB 书内目录，支持章节跳转和正文搜索。
-- **字体与外观**：选择系统字体或导入 TTF／OTF／TTC，调整字号、字重、斜体、字距、行距与颜色。
-- **阅读进度**：在“系统设置 → 阅读”中切换全书／章节进度，百分比保留两位小数，切换后立即保存；可在“外观”中关闭行末进度显示。
-- **多屏定位**：选择显示器、调整位置与尺寸，支持居中和窗口找回；“重置位置”保留窗口尺寸。
-- **翻屏操作**：鼠标左键下一页、右键上一页，支持自动翻页和全局快捷键。
+### Windows 桌面版 · v0.2.0
 
-TXT 自动识别编码，支持 UTF-8、UTF-16、GBK／GB18030、Big5。乱码或目录识别不合适时，可在阅读页“编码与章节规则”中调整。
+下载页面顶部的免安装包，解压后运行 `LoafingReader.exe`，打开「阅读」→「打开小说」。想让文字融入桌面，可以在「外观」里分别调整文字和背景的透明度，再点击「应用更改」。
 
-EPUB 2／3 按书内顺序提取正文，使用软件的字体与排版设置。不支持加密、图片型书籍，也不保留原书图片与复杂版式。
+[查看安装、快捷键、窗口找回与进度备份](docs/windows.md)
 
-外观修改先显示在预览区。外观、阅读操作、窗口位置和快捷键修改后，点击“应用更改”才会生效并保存；“还原更改”恢复上次已应用的值。切换分类或隐藏设置窗会保留草稿，退出程序会丢弃未应用内容。
+### VS Code 插件版 · v0.1.2
 
-## 默认快捷键
+默认在状态栏显示正文，点击文字就能翻页。也可以把正文显示在代码行尾，阅读内容不会写入文件。
 
-| 操作 | 快捷键 |
-| --- | --- |
-| 上一页 | `Ctrl+Alt+,` |
-| 下一页 | `Ctrl+Alt+.` |
-| 老板键 | `Ctrl+Alt+M` |
-| 自动翻页 | `Ctrl+Alt+P` |
-| 找回窗口 | `Ctrl+Alt+R` |
+目前 GitHub Releases 仅提供桌面版下载。已有 `.vsix` 文件的用户可以按下面的指南安装。
 
-在“快捷键”页点击对应区域，按下组合键并松开，再应用更改。若提示冲突，请更换组合键；原有效配置会保留。
+[查看插件安装、四种阅读模式与改键方法](vscode-extension/README.md)
 
-老板键会隐藏阅读窗和设置窗，并暂停自动翻页。阅读窗移到屏幕外时，可从托盘选择“找回窗口”，将它移到鼠标所在屏幕居中。
+## 许可与致谢
 
-## 数据与备份
+制作者：扯蛋虾米
 
-设置、阅读进度和导入字体默认保存在 `%APPDATA%\Loafing-Reader`。备份时先退出程序，再复制整个目录。
-
-从 v0.1.0 升级时，如果新目录尚不存在，程序会把 `%APPDATA%\Thief-Reader` 重命名为 `%APPDATA%\Loafing-Reader`。如果两个目录都存在，程序使用新目录，旧目录保持原样。
-
-可用环境变量 `LOAFING_READER_DATA` 指定数据目录，也兼容旧变量 `THIEF_READER_DATA`。同时设置时优先使用前者。指定目录后，程序会跳过自动迁移。
-
-## 从源码构建
-
-<details>
-<summary>构建环境与命令</summary>
-
-需要 Windows x64、PowerShell 7、Rust **1.99.1**（含 `rust-src`、`rustfmt`、`clippy`）、Visual Studio 2019 的 **v142 14.29.30133** x86/x64 工具链及 Windows SDK **10.0.19041.0**。首次构建需要联网下载依赖。
-
-```powershell
-rustup toolchain install 1.99.1 --profile minimal --component rust-src,rustfmt,clippy
-rustup override set 1.99.1
-.\build.ps1 test
-.\build.ps1 clippy
-.\build.ps1 release
-.\build.ps1 package
-```
-
-免安装包和源码 ZIP 输出到 `dist/`。单独构建一个架构：`.\compat-build.ps1 -Task build -Architecture x64`（或 `x86`）。
-
-</details>
-
-## 许可与参考
-
-- 项目许可：[LICENSE](LICENSE)
-- 第三方许可：[Slint](licenses/Slint-License.md) · [EPUB 解析依赖](licenses/EPUB-Dependencies.txt)
-- 界面与数据处理参考：[Thief 4.0.0](https://github.com/cteamx/Thief/tree/4.0.0)
-
-如果喜欢这款软件，欢迎前往 GitHub 点一个 **Star** 支持作者。
+- [项目许可](LICENSE) · [Slint 许可](licenses/Slint-License.md) · [EPUB 解析依赖](licenses/EPUB-Dependencies.txt)
+- 桌面版参考 [Thief](https://github.com/cteamx/Thief/tree/4.0.0)，插件版参考 [Thief Book](https://github.com/cteamx/Thief-Book-VSCode)。
