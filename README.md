@@ -4,7 +4,7 @@
 
 <h1 align="center">Loafing Reader · 摸鱼阅读</h1>
 
-<p align="center">把正在读的那一段，放在桌面一角或 VS Code 底部。</p>
+<p align="center">一款支持 TXT 和 EPUB 的轻量阅读器</p>
 
 <p align="center">
   <a href="https://github.com/RichardM95/Loafing-Reader/releases/download/v0.2.0/Loafing-Reader-win64.zip">下载 Windows 64 位版</a> ·
