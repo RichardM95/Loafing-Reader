@@ -1,6 +1,6 @@
 # Loafing Reader · VS Code 插件版
 
-[下载 v0.1.2（VSIX）](https://github.com/RichardM95/Loafing-Reader/releases/download/vscode-v0.1.2/loafing-reader-0.1.2.vsix) · [项目主页](https://github.com/RichardM95/Loafing-Reader) · [Windows 桌面版](https://github.com/RichardM95/Loafing-Reader/tree/main/desktop)
+[下载 v0.1.3（VSIX）](https://github.com/RichardM95/Loafing-Reader/releases/download/vscode-v0.1.3/loafing-reader-0.1.3.vsix) · [项目主页](https://github.com/RichardM95/Loafing-Reader) · [Windows 桌面版](https://github.com/RichardM95/Loafing-Reader/tree/main/desktop)
 
 在 VS Code 里阅读本地 TXT 和 EPUB。插件可以单独使用，书架和阅读进度与桌面版分开保存。
 

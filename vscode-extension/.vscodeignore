@@ -1,7 +1,7 @@
 **/*
 !dist/extension.js
 !dist/worker.js
-!media/loafing-reader.png
+!media/loafing-reader.ico
 !package.json
 !README.md
 !LICENSE
