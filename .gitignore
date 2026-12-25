@@ -1,11 +1,23 @@
 # Build output, packages, and local toolchain
 /target/
-/dist/
+dist/
+node_modules/
+coverage/
+*.vsix
+*.zip
+*.7z
+*.tsbuildinfo
 /.tools/
 
 # Local documentation, tests, and development helpers
-/docs/
-/tests/
+/docs/*
+!/docs/windows.md
+test/
+tests/
+__tests__/
+.test-*/
+.vscode-test*/
+/Thief-Book-VSCode-master/
 /examples/
 /tools/
 /.cargo/config.toml
@@ -24,8 +36,8 @@ Desktop.ini
 
 # Local editor state
 /.vs/
-/.vscode/
-/.idea/
+.vscode/
+.idea/
 *.swp
 *.swo
 

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.vsix
+.test-*/
+test/
+tests/
+__tests__/
+.vscode-test*/
+coverage/
+*.tsbuildinfo
+*.zip
+*.7z
+TESTING.md
+THIRD_PARTY.txt
