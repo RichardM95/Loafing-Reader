@@ -6,7 +6,7 @@
 
 ## 安装与第一次阅读
 
-已有 VSIX 文件即可安装，无需安装 [Windows 桌面版](https://github.com/RichardM95/Loafing-Reader/tree/main/desktop)。两个版本的阅读进度独立保存。
+[下载 Loafing Reader v0.1.2（VSIX）](https://github.com/RichardM95/Loafing-Reader/releases/download/vscode-v0.1.2/loafing-reader-0.1.2.vsix)。插件可独立使用，无需安装 [Windows 桌面版](https://github.com/RichardM95/Loafing-Reader/tree/main/desktop)。两个版本的阅读进度独立保存。
 
 1. 打开桌面版 VS Code（1.95 或更高版本），点击左侧的「扩展」。
 2. 点击扩展面板右上角的「…」，选择「从 VSIX 安装…」，打开下载好的 `loafing-reader-*.vsix` 文件。

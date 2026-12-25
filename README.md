@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://github.com/RichardM95/Loafing-Reader/releases/download/v0.2.0/Loafing-Reader-win64.zip">下载 Windows 64 位版</a> ·
   <a href="https://github.com/RichardM95/Loafing-Reader/releases/download/v0.2.0/Loafing-Reader-win32.zip">下载 Windows 32 位版</a> ·
+  <a href="https://github.com/RichardM95/Loafing-Reader/releases/download/vscode-v0.1.2/loafing-reader-0.1.2.vsix">下载 VS Code 插件</a> ·
   <a href="https://github.com/RichardM95/Loafing-Reader/releases">全部版本</a>
 </p>
 
@@ -42,7 +43,9 @@ Loafing Reader 可以直接打开电脑里的 **TXT 和 EPUB**。换一本书读
 
 默认在状态栏显示正文，点击文字就能翻页。也可以把正文显示在代码行尾，阅读内容不会写入文件。
 
-目前 GitHub Releases 仅提供桌面版下载。已有 `.vsix` 文件的用户可以按下面的指南安装。
+[下载 VSIX 安装包](https://github.com/RichardM95/Loafing-Reader/releases/download/vscode-v0.1.2/loafing-reader-0.1.2.vsix) · [查看发布说明](https://github.com/RichardM95/Loafing-Reader/releases/tag/vscode-v0.1.2)
+
+打开 VS Code 的「扩展」面板，点击右上角「…」→「从 VSIX 安装…」，选择下载的文件。安装后按 `Alt+Shift+B` 打开书架。
 
 [查看插件安装、四种阅读模式与改键方法](vscode-extension/README.md)
 
