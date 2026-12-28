@@ -52,7 +52,7 @@ export class Reader {
             })
             .catch((e) => {
               if (id === this.epoch)
-                void v.window.showErrorMessage("Loafing Reader · " + e.message);
+                void v.window.showErrorMessage("Xiami Reader · " + e.message);
             })
             .finally(() => {
               if (id === this.epoch) {
@@ -82,7 +82,7 @@ export class Reader {
       v.window.onDidChangeTextEditorSelection((e) => {
         if (
           e.textEditor === v.window.activeTextEditor &&
-          settings().mode === "cursor"
+          settings().position === "cursor"
         )
           refresh();
       }),

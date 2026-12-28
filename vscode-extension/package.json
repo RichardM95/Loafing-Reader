@@ -1,9 +1,9 @@
 {
   "name": "loafing-reader",
-  "displayName": "Loafing Reader · 摸鱼阅读",
-  "description": "本地 TXT 和 EPUB 阅读器，支持状态栏和三种编辑器注释显示。",
+  "displayName": "Xiami Reader · 虾米阅读器",
+  "description": "本地 TXT 和 EPUB 阅读器，支持状态栏阅读和代码注释阅读，可固定显示或跟随光标。",
   "publisher": "loafing-reader-local",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "icon": "media/loafing-reader.ico",
   "engines": {
     "vscode": "^1.95.0"
@@ -27,57 +27,57 @@
       {
         "command": "loafing.shelf",
         "title": "书架与导入",
-        "category": "Loafing Reader"
+        "category": "Xiami Reader"
       },
       {
         "command": "loafing.prev",
         "title": "上一页",
-        "category": "Loafing Reader"
+        "category": "Xiami Reader"
       },
       {
         "command": "loafing.next",
         "title": "下一页",
-        "category": "Loafing Reader"
+        "category": "Xiami Reader"
       },
       {
         "command": "loafing.hide",
         "title": "完全隐藏 / 恢复",
-        "category": "Loafing Reader"
+        "category": "Xiami Reader"
       },
       {
         "command": "loafing.chapter",
         "title": "章节目录",
-        "category": "Loafing Reader"
+        "category": "Xiami Reader"
       },
       {
         "command": "loafing.search",
         "title": "全文搜索",
-        "category": "Loafing Reader"
+        "category": "Xiami Reader"
       },
       {
         "command": "loafing.jump",
         "title": "跳转到百分比",
-        "category": "Loafing Reader"
+        "category": "Xiami Reader"
       },
       {
         "command": "loafing.auto",
         "title": "自动翻页 / 暂停",
-        "category": "Loafing Reader"
+        "category": "Xiami Reader"
       },
       {
         "command": "loafing.mode",
-        "title": "切换显示模式",
-        "category": "Loafing Reader"
+        "title": "切换阅读模式",
+        "category": "Xiami Reader"
       },
       {
         "command": "loafing.encoding",
         "title": "重新选择 TXT 编码",
-        "category": "Loafing Reader"
+        "category": "Xiami Reader"
       },
       {
         "command": "loafing.close",
         "title": "关闭阅读",
-        "category": "Loafing Reader"
+        "category": "Xiami Reader"
       }
     ],
     "keybindings": [
@@ -103,24 +103,34 @@
       }
     ],
     "configuration": {
-      "title": "Loafing Reader",
+      "title": "Xiami Reader",
       "properties": {
         "loafing.mode": {
           "type": "string",
           "enum": [
             "status",
-            "fixed",
-            "cursor",
-            "multi"
+            "comment"
           ],
           "enumDescriptions": [
-            "状态栏",
-            "固定可视行",
-            "跟随光标",
-            "多行注释"
+            "状态栏阅读",
+            "代码注释阅读"
           ],
           "default": "status",
-          "description": "阅读位置",
+          "description": "阅读模式",
+          "scope": "application"
+        },
+        "loafing.position": {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "cursor"
+          ],
+          "enumDescriptions": [
+            "固定可视行",
+            "跟随光标"
+          ],
+          "default": "fixed",
+          "description": "代码注释的显示位置。多行正文从这里向下显示。",
           "scope": "application"
         },
         "loafing.length": {
@@ -136,15 +146,15 @@
           "default": 3,
           "minimum": 1,
           "maximum": 100,
-          "description": "从顶部开始的可见行号",
+          "description": "固定可视行时，从编辑器顶部数起的起始行号。",
           "scope": "application"
         },
         "loafing.lines": {
           "type": "integer",
-          "default": 3,
-          "minimum": 2,
-          "maximum": 10,
-          "description": "多行模式行数",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 20,
+          "description": "代码注释每页显示的行数。设为 1 时单行显示。",
           "scope": "application"
         },
         "loafing.seconds": {

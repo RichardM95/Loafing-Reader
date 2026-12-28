@@ -1,19 +1,21 @@
 import * as v from "vscode";
 import { resolveStyle } from "./style";
 export const modes = {
-  status: "状态栏",
-  fixed: "固定可视行",
-  cursor: "跟随光标",
-  multi: "多行注释",
+  status: "状态栏阅读",
+  comment: "代码注释阅读",
 };
 export type Mode = keyof typeof modes;
 export function settings() {
   const c = v.workspace.getConfiguration("loafing");
-  const mode = c.get<Mode>("mode", "status");
+  const mode: Mode = c.get("mode") === "comment" ? "comment" : "status";
+  const position = c.get("position") === "cursor" ? "cursor" : "fixed";
+  const lines = c.get<number>("lines", 1);
   return {
-    mode: Object.hasOwn(modes, mode) ? mode : ("status" as Mode),
+    mode,
+    position,
     length: c.get<number>("length", 24),
-    lines: mode === "multi" ? c.get<number>("lines", 3) : 1,
+    lines: mode === "comment" && Number.isInteger(lines)
+      ? Math.max(1, Math.min(20, lines)) : 1,
     row: c.get<number>("row", 3),
     seconds: c.get<number>("seconds", 8),
   };
@@ -24,14 +26,13 @@ export function targets(
   cfg: ReturnType<typeof settings>,
 ) {
   const rows: number[] = [];
-  if (cfg.mode === "cursor")
-    return ranges.some((r) => r.start.line <= cursor && cursor <= r.end.line)
-      ? [cursor]
-      : [];
-  let skip = cfg.row - 1;
+  const follow = cfg.position === "cursor";
+  let skip = follow ? 0 : cfg.row - 1;
   for (const r of ranges) {
+    if (follow && !rows.length &&
+        (cursor < r.start.line || cursor > r.end.line)) continue;
     for (
-      let i = r.start.line;
+      let i = follow && !rows.length ? cursor : r.start.line;
       i <= r.end.line && rows.length < cfg.lines;
       i++
     ) {
@@ -76,7 +77,7 @@ export class View {
   private editor?: v.TextEditor;
   constructor() {
     this.bar.command = "loafing.next";
-    this.bar.name = "Loafing Reader";
+    this.bar.name = "Xiami Reader";
   }
   clear() {
     this.bar.hide();

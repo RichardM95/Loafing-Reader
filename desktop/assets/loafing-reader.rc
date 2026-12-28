@@ -11,11 +11,11 @@ BEGIN
     BLOCK "040904B0"
     BEGIN
       VALUE "CompanyName", "扯蛋虾米\0"
-      VALUE "FileDescription", "Loafing Reader\0"
+      VALUE "FileDescription", "Xiami Reader\0"
       VALUE "FileVersion", "0.2.0\0"
-      VALUE "InternalName", "Loafing Reader\0"
+      VALUE "InternalName", "Xiami Reader\0"
       VALUE "OriginalFilename", "LoafingReader.exe\0"
-      VALUE "ProductName", "Loafing Reader\0"
+      VALUE "ProductName", "Xiami Reader\0"
       VALUE "ProductVersion", "0.2.0\0"
       VALUE "Comments", "制作者：扯蛋虾米\0"
     END

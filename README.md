@@ -1,21 +1,21 @@
 <p align="center">
-  <img src="desktop/assets/loafing-reader.png" width="112" alt="Loafing Reader 书本图标">
+  <img src="desktop/assets/loafing-reader.png" width="112" alt="Xiami Reader 书本图标">
 </p>
 
-<h1 align="center">Loafing Reader · 摸鱼阅读</h1>
+<h1 align="center">Xiami Reader · 虾米阅读器</h1>
 
 <p align="center">一款支持 TXT 和 EPUB 的轻量阅读器</p>
 
 <p align="center">
-  <a href="https://github.com/RichardM95/Loafing-Reader/releases/download/v0.2.0/Loafing-Reader-win64.zip">下载 Windows 64 位版</a> ·
-  <a href="https://github.com/RichardM95/Loafing-Reader/releases/download/v0.2.0/Loafing-Reader-win32.zip">下载 Windows 32 位版</a> ·
-  <a href="https://github.com/RichardM95/Loafing-Reader/releases/download/vscode-v0.1.4/loafing-reader-0.1.4.vsix">下载 VS Code 插件</a> ·
-  <a href="https://github.com/RichardM95/Loafing-Reader/releases">全部版本</a>
+  <a href="https://github.com/RichardM95/Xiami-Reader/releases/download/v0.2.0/Loafing-Reader-win64.zip">下载 Windows 64 位版</a> ·
+  <a href="https://github.com/RichardM95/Xiami-Reader/releases/download/v0.2.0/Loafing-Reader-win32.zip">下载 Windows 32 位版</a> ·
+  <a href="https://github.com/RichardM95/Xiami-Reader/releases/download/vscode-v0.1.5/xiami-reader-0.1.5.vsix">下载 VS Code 插件</a> ·
+  <a href="https://github.com/RichardM95/Xiami-Reader/releases">全部版本</a>
 </p>
 
-## Loafing Reader 能做什么？
+## Xiami Reader 能做什么？
 
-Loafing Reader 可以直接打开本地的 **TXT 和 EPUB** 文件。每本书的阅读进度都会单独保存，换书后再打开，也能接着上次的位置读。
+Xiami Reader 可以直接打开本地的 **TXT 和 EPUB** 文件。每本书的阅读进度都会单独保存，换书后再打开，也能接着上次的位置读。
 
 - **目录和搜索**　从目录跳到指定章节，或输入记得的一句话搜索原文。
 - **翻页**　可以手动翻页，也可以开启自动翻页，自己设置翻页间隔。
@@ -26,7 +26,7 @@ Loafing Reader 可以直接打开本地的 **TXT 和 EPUB** 文件。每本书�
 | | Windows 桌面版 | VS Code 插件版（支持 TRAE CN） |
 | --- | --- | --- |
 | 使用场景 | 浏览网页或编辑文档时，让阅读窗保持在最上方 | 写代码时直接在编辑器里阅读，不用来回切换窗口 |
-| 显示方式 | 可拖动的置顶悬浮窗，字体和透明度可调 | 底部状态栏、固定可视行、光标行尾或多行注释 |
+| 显示方式 | 可拖动的置顶悬浮窗，字体和透明度可调 | 状态栏阅读、代码注释阅读 |
 | 开始阅读 | 解压后运行 `LoafingReader.exe` | 安装 VSIX，按 `Alt+Shift+B` 打开书架 |
 | 老板键 | `Ctrl+Alt+M`，支持全局快捷键 | `Alt+Shift+H`，在 VS Code 或 TRAE CN 内使用 |
 | 使用说明 | [Windows 桌面版指南](desktop/README.md) | [VS Code 插件版指南](vscode-extension/README.md) |
@@ -41,13 +41,13 @@ Loafing Reader 可以直接打开本地的 **TXT 和 EPUB** 文件。每本书�
 
 [查看安装、快捷键、窗口找回与进度备份](desktop/README.md)
 
-### VS Code 插件版 · v0.1.4
+### VS Code 插件版 · v0.1.5
 
-正文默认显示在状态栏，点击文字就能翻到下一页。也可以在代码行尾以注释的形式阅读，正文不会写入文件。
+正文默认显示在状态栏，点击文字就能翻到下一页。也可以在代码行尾以注释的形式阅读，正文不会写入文件。注释可以固定在可视区域，也可以跟随光标。默认显示 1 行，最多可设为 20 行。
 
 在编辑器里阅读时，正文会跟随你为注释设置的颜色、粗体、斜体和下划线。切换主题或修改设置后，样式会自动更新。
 
-[下载 VSIX 安装包](https://github.com/RichardM95/Loafing-Reader/releases/download/vscode-v0.1.4/loafing-reader-0.1.4.vsix) · [查看发布说明](https://github.com/RichardM95/Loafing-Reader/releases/tag/vscode-v0.1.4)
+[下载 VSIX 安装包](https://github.com/RichardM95/Xiami-Reader/releases/download/vscode-v0.1.5/xiami-reader-0.1.5.vsix) · [查看发布说明](https://github.com/RichardM95/Xiami-Reader/releases/tag/vscode-v0.1.5)
 
 VS Code 和 TRAE CN 共用同一个 `.vsix` 安装包。
 
@@ -56,7 +56,7 @@ VS Code 和 TRAE CN 共用同一个 `.vsix` 安装包。
 
 选中下载的 `.vsix` 文件，安装完成后按 `Alt+Shift+B` 打开书架。
 
-[查看插件安装、四种阅读模式与改键方法](vscode-extension/README.md)
+[查看插件安装、两种阅读模式与改键方法](vscode-extension/README.md)
 
 ## 许可与致谢
 

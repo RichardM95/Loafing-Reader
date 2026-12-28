@@ -25,7 +25,7 @@ fn main() {
                 ..Default::default()
             };
             engine
-                .render("兼容检查 Loafing Reader 12.34%", &style, 780, 46, 1.)
+                .render("兼容检查 虾米阅读器 12.34%", &style, 780, 46, 1.)
                 .map_err(|e| e.to_string())?;
             Ok(fonts.len())
         })();
@@ -49,7 +49,7 @@ fn main() {
             let _ = windows::Win32::UI::WindowsAndMessaging::MessageBoxW(
                 None,
                 windows::core::PCWSTR(native::wide(&e).as_ptr()),
-                windows::core::w!("Loafing Reader"),
+                windows::core::w!("虾米阅读器"),
                 windows::Win32::UI::WindowsAndMessaging::MB_ICONERROR,
             );
         }

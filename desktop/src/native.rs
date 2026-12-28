@@ -85,7 +85,7 @@ impl Reader {
             let hwnd = CreateWindowExW(
                 WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE,
                 class,
-                w!("Loafing Reader"),
+                w!("虾米阅读器"),
                 WS_POPUP,
                 rect.x,
                 rect.y,
@@ -105,7 +105,7 @@ impl Reader {
                 hIcon: icon,
                 ..Default::default()
             };
-            let tip = wide("Loafing Reader");
+            let tip = wide("虾米阅读器");
             let mut tip_buffer = [0_u16; 128];
             tip_buffer[..tip.len()].copy_from_slice(&tip);
             tray.szTip = tip_buffer;

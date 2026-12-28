@@ -1,4 +1,4 @@
-# Loafing Reader · Windows 桌面版
+# Xiami Reader · 虾米阅读器 · Windows 桌面版
 
 [返回主页](../README.md) · [VS Code 插件版](../vscode-extension/README.md)
 
@@ -8,8 +8,8 @@
 
 | 系统 | v0.2.0 免安装包 |
 | --- | --- |
-| Windows 11 或其他 64 位 Windows | [下载 64 位版](https://github.com/RichardM95/Loafing-Reader/releases/download/v0.2.0/Loafing-Reader-win64.zip) |
-| 32 位 Windows | [下载 32 位版](https://github.com/RichardM95/Loafing-Reader/releases/download/v0.2.0/Loafing-Reader-win32.zip) |
+| Windows 11 或其他 64 位 Windows | [下载 64 位版](https://github.com/RichardM95/Xiami-Reader/releases/download/v0.2.0/Loafing-Reader-win64.zip) |
+| 32 位 Windows | [下载 32 位版](https://github.com/RichardM95/Xiami-Reader/releases/download/v0.2.0/Loafing-Reader-win32.zip) |
 
 解压后运行 `LoafingReader.exe`，在「阅读」页点击「打开小说」选书。下次从「最近阅读」打开，就能接着上次的位置读。
 
@@ -44,7 +44,7 @@
 
 ### 关掉设置窗口后，怎么重新打开？
 
-在 Windows 系统托盘找到 Loafing Reader，选择「系统设置」。要彻底关闭程序，选择「退出」。
+在 Windows 系统托盘找到虾米阅读器（v0.2.0 显示为 Loafing Reader），选择「系统设置」。要彻底关闭程序，选择「退出」。
 
 ### 怎么备份或升级？
 
@@ -59,4 +59,4 @@
 
 </details>
 
-[查看 v0.2.0 更新说明](https://github.com/RichardM95/Loafing-Reader/releases/tag/v0.2.0)
+[查看 v0.2.0 更新说明](https://github.com/RichardM95/Xiami-Reader/releases/tag/v0.2.0)

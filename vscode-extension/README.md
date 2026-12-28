@@ -1,6 +1,6 @@
-# Loafing Reader · VS Code 插件版
+# Xiami Reader · 虾米阅读器 · VS Code 插件版
 
-[下载 v0.1.4（VSIX）](https://github.com/RichardM95/Loafing-Reader/releases/download/vscode-v0.1.4/loafing-reader-0.1.4.vsix) · [项目主页](https://github.com/RichardM95/Loafing-Reader) · [Windows 桌面版](https://github.com/RichardM95/Loafing-Reader/tree/main/desktop)
+[下载 v0.1.5（VSIX）](https://github.com/RichardM95/Xiami-Reader/releases/download/vscode-v0.1.5/xiami-reader-0.1.5.vsix) · [项目主页](https://github.com/RichardM95/Xiami-Reader) · [Windows 桌面版](https://github.com/RichardM95/Xiami-Reader/tree/main/desktop)
 
 在 VS Code 或 TRAE CN 里阅读本地 TXT 和 EPUB。插件可以单独使用，书架和阅读进度与桌面版分开保存。
 
@@ -23,26 +23,26 @@
 | 下一页 | `Alt+Shift+K` | `Option+Shift+K` |
 | 完全隐藏 / 恢复（老板键） | `Alt+Shift+H` | `Option+Shift+H` |
 
-老板键会隐藏正文、关闭插件的列表和输入框，并暂停自动翻页。再按一次回到原来的位置。要结束阅读，按 `F1`，执行「Loafing Reader: 关闭阅读」。
+老板键会隐藏正文、关闭插件的列表和输入框，并暂停自动翻页。再按一次回到原来的位置。要结束阅读，按 `F1`，执行「Xiami Reader: 关闭阅读」。
 
 要改键，依次按 `Ctrl+K`、`Ctrl+S`（macOS 为 `⌘K`、`⌘S`），在[键盘快捷方式](https://code.visualstudio.com/docs/configure/keybindings)里搜索 `loafing.`。双击命令，按下新组合键，按 `Enter` 保存。
 
 ## 切换阅读模式
 
-按 `F1`，执行「Loafing Reader: 切换显示模式」。切换后从原来的位置继续读。
+按 `F1`，执行「Xiami Reader: 切换阅读模式」。切换后从原来的位置继续读。
 
 | 模式 | 显示位置 |
 | --- | --- |
-| 状态栏 | 窗口底部，无需打开代码文件 |
-| 固定可视行 | 默认显示在编辑器可见区域的第 3 行末尾，滚动后仍在这个位置附近 |
-| 跟随光标 | 光标所在行的末尾 |
-| 多行注释 | 默认从第 3 个可见行开始，连续显示 3 行 |
+| 状态栏阅读 | 窗口底部，无需打开代码文件 |
+| 代码注释阅读 | 在代码行尾显示正文，可固定在可视区域，也可跟随光标 |
 
-后三种模式需要先打开文本或代码文件。正文看起来像注释，不会写入文件，也不会随代码一起复制。
+使用代码注释阅读时，先打开文本或代码文件。正文看起来像注释，不会写入文件，也不会随代码一起复制。
+
+在设置中搜索 `loafing.position`，选择「固定可视行」或「跟随光标」。默认从第 3 个可见行开始。跟随光标时，正文从光标所在行开始。两种位置都默认显示 1 行，想一次多读几行，调大 `loafing.lines` 即可。
 
 ## 目录、搜索和翻页
 
-按 `F1`，输入 `Loafing Reader`，就能找到以下命令。
+按 `F1`，输入 `Xiami Reader`，就能找到以下命令。
 
 | 命令 | 用法 |
 | --- | --- |
@@ -57,15 +57,16 @@
 
 | 设置 | 默认值 | 可调整范围 |
 | --- | --- | --- |
-| 阅读模式 `loafing.mode` | 状态栏 | 状态栏、固定可视行、跟随光标、多行注释 |
+| 阅读模式 `loafing.mode` | 状态栏 | 状态栏阅读、代码注释阅读 |
+| 注释位置 `loafing.position` | 固定可视行 | 固定可视行、跟随光标 |
 | 每行最多字数 `loafing.length` | 24 字 | 4–120 字，遇到原文换行会提前结束 |
-| 起始行 `loafing.row` | 第 3 行 | 1–100，仅影响固定可视行和多行注释 |
-| 多行显示行数 `loafing.lines` | 3 行 | 2–10 行，仅影响多行注释 |
+| 起始行 `loafing.row` | 第 3 行 | 1–100，仅用于固定可视行 |
+| 显示行数 `loafing.lines` | 1 行 | 1–20 行，仅用于代码注释阅读 |
 | 自动翻页间隔 `loafing.seconds` | 8 秒 | 1–600 秒 |
 
 ### 阅读文字的颜色和字形
 
-固定可视行、跟随光标和多行注释会沿用编辑器字体，并跟随你设置的注释样式。没有自定义时，正文仍使用 CodeLens 的颜色和斜体。状态栏样式不变。
+代码注释阅读会沿用编辑器字体，并跟随你设置的注释样式。没有自定义时，正文仍使用 CodeLens 的颜色和斜体。状态栏样式不变。
 
 例如，深色主题下想用浅灰色正体，可以在已有的 `editor.tokenColorCustomizations` 中合并下面的规则。这个设置也会改变真实注释的外观。浅色主题建议选深一些的颜色。
 
@@ -90,7 +91,7 @@
 
 如果按过老板键，再按一次恢复。使用状态栏模式时，确认编辑器的状态栏已打开。
 
-固定可视行和多行注释需要足够的可见行。例如，默认的多行注释会用到第 3 至 5 行。行数不足时，插件会隐藏正文并暂停翻页。滚动到行数足够的位置后，正文会重新出现，自动翻页需手动开启。
+代码注释阅读需要足够的可见行。例如，从第 3 行开始显示 3 行正文，需要能看到第 5 行。行数不足时，插件会隐藏正文并暂停翻页。滚动到行数足够的位置后，正文会重新出现，自动翻页需手动开启。
 
 如果行尾文字显示不全，试着调小每行字数，或切回状态栏。
 

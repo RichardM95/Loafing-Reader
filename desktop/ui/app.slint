@@ -110,7 +110,7 @@ component ColorField inherits VerticalBox {
 }
 export { Palette }
 export component AppWindow inherits Window {
-    title: "Loafing Reader · 系统设置";
+    title: "虾米阅读器 · 系统设置";
     icon: @image-url("../assets/loafing-reader.png");
     preferred-width: 1000px; preferred-height: 720px;
     min-width: 650px; min-height: 520px;
@@ -217,7 +217,7 @@ export component AppWindow inherits Window {
                 padding: 12px; spacing: 8px;
                 Rectangle { height: 52px; background: transparent;
                     Image { x: 0px; y: 12px; width: 28px; height: 28px; source: @image-url("../assets/loafing-reader.png"); }
-                    Text { x: 36px; width: parent.width - 36px; height: parent.height; text: "Loafing Reader"; font-size: 15px; font-weight: 600; vertical-alignment: center; }
+                    Text { x: 36px; width: parent.width - 36px; height: parent.height; text: "虾米阅读器"; font-size: 15px; font-weight: 600; vertical-alignment: center; }
                 }
                 for name[i] in root.titles: NavItem {
                     label: name + (root.dirty[i] ? " •" : "");
@@ -442,12 +442,12 @@ export component AppWindow inherits Window {
                 spacing: 16px;
                 HorizontalBox { padding: 0px; spacing: 16px;
                     Image { width: 64px; height: 64px; source: @image-url("../assets/loafing-reader.png"); }
-                    Text { text: "Loafing Reader"; font-size: 24px; font-weight: 600; vertical-alignment: center; horizontal-stretch: 1; }
+                    Text { text: "Xiami Reader · 虾米阅读器"; font-size: 24px; font-weight: 600; vertical-alignment: center; horizontal-stretch: 1; }
                 }
                 Text { text: "制作者：扯蛋虾米　版本号：0.2"; font-size: 16px; wrap: word-wrap; }
                 Text { text: "如果喜欢这款软件，欢迎前往 GitHub 点一个 Star，支持作者持续改进。"; font-size: 14px; wrap: word-wrap; }
                 HorizontalBox { padding: 0px; spacing: 8px;
-                    Button { text: "https://github.com/RichardM95/Loafing-Reader"; accessible-label: "前往 GitHub 为 Loafing Reader 点 Star"; clicked => { Platform.open-url("https://github.com/RichardM95/Loafing-Reader"); } }
+                    Button { text: "https://github.com/RichardM95/Xiami-Reader"; accessible-label: "前往 GitHub 为 虾米阅读器 点 Star"; clicked => { Platform.open-url("https://github.com/RichardM95/Xiami-Reader"); } }
                     Rectangle { horizontal-stretch: 1; }
                 }
                 Rectangle { vertical-stretch: 1; }
