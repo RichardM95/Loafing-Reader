@@ -23,12 +23,12 @@ Loafing Reader 可以直接打开本地的 **TXT 和 EPUB** 文件。每本书�
 
 ## 选哪个版本？
 
-| | Windows 桌面版 | VS Code 插件版 |
+| | Windows 桌面版 | VS Code 插件版（支持 TRAE CN） |
 | --- | --- | --- |
 | 使用场景 | 浏览网页或编辑文档时，让阅读窗保持在最上方 | 写代码时直接在编辑器里阅读，不用来回切换窗口 |
 | 显示方式 | 可拖动的置顶悬浮窗，字体和透明度可调 | 底部状态栏、固定可视行、光标行尾或多行注释 |
 | 开始阅读 | 解压后运行 `LoafingReader.exe` | 安装 VSIX，按 `Alt+Shift+B` 打开书架 |
-| 老板键 | `Ctrl+Alt+M`，支持全局快捷键 | `Alt+Shift+H`，在 VS Code 内使用 |
+| 老板键 | `Ctrl+Alt+M`，支持全局快捷键 | `Alt+Shift+H`，在 VS Code 或 TRAE CN 内使用 |
 | 使用说明 | [Windows 桌面版指南](desktop/README.md) | [VS Code 插件版指南](vscode-extension/README.md) |
 
 两个版本都能单独使用，**书架和阅读进度不互通**。在 macOS 上使用插件时，把快捷键里的 `Alt` 换成 `Option`。
@@ -49,7 +49,12 @@ Loafing Reader 可以直接打开本地的 **TXT 和 EPUB** 文件。每本书�
 
 [下载 VSIX 安装包](https://github.com/RichardM95/Loafing-Reader/releases/download/vscode-v0.1.4/loafing-reader-0.1.4.vsix) · [查看发布说明](https://github.com/RichardM95/Loafing-Reader/releases/tag/vscode-v0.1.4)
 
-在 VS Code 的「扩展」面板右上角点击「…」→「从 VSIX 安装…」，选中下载的 `.vsix` 文件。安装完成后，按 `Alt+Shift+B` 打开书架。
+VS Code 和 TRAE CN 共用同一个 `.vsix` 安装包。
+
+- **VS Code**：打开「扩展」面板，点击右上角的「…」→「从 VSIX 安装…」。
+- **TRAE CN**：点击左侧的「扩展」，在扩展市场左上角点击「…」→「从 VSIX 安装…」。
+
+选中下载的 `.vsix` 文件，安装完成后按 `Alt+Shift+B` 打开书架。
 
 [查看插件安装、四种阅读模式与改键方法](vscode-extension/README.md)
 
