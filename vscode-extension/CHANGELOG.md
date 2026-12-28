@@ -1,5 +1,6 @@
 # Loafing Reader 0.1.4
 
+- 支持 TRAE CN，与 VS Code 共用同一个 VSIX 安装包。两款编辑器均支持四种阅读模式。
 - 固定可视行、跟随光标和多行注释支持自定义注释颜色、斜体、粗体和下划线。状态栏保持原生样式。
 - 支持 comments、常见 TextMate 注释规则及语义 comment 和 comment:语言标识 规则，包括主题专属设置。fontStyle 为空可清除字形，显式 false 会关闭对应效果。
 - 修改配置、切换主题或编辑器时自动刷新。清除配置后恢复 CodeLens 颜色和斜体。阅读存档格式不变。
