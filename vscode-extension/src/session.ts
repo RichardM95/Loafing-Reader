@@ -66,8 +66,16 @@ export class Reader {
     const refresh = () => {
       if (this.current && settings().mode !== "status") this.draw();
     };
+    const restyle = () => {
+      this.view.invalidateStyle();
+      refresh();
+    };
     ctx.subscriptions.push(
-      v.window.onDidChangeActiveTextEditor(refresh),
+      v.window.onDidChangeActiveTextEditor(restyle),
+      v.window.onDidChangeActiveColorTheme(restyle),
+      v.workspace.onDidOpenTextDocument((document) => {
+        if (document === v.window.activeTextEditor?.document) restyle();
+      }),
       v.window.onDidChangeTextEditorVisibleRanges((e) => {
         if (e.textEditor === v.window.activeTextEditor) refresh();
       }),
@@ -82,10 +90,17 @@ export class Reader {
         if (e.document === v.window.activeTextEditor?.document) refresh();
       }),
       v.workspace.onDidChangeConfiguration((e) => {
+        const changed = [
+          "editor.tokenColorCustomizations",
+          "editor.semanticTokenColorCustomizations",
+          "editor.semanticHighlighting.enabled",
+          "workbench.colorTheme",
+        ].some((key) => e.affectsConfiguration(key));
+        if (changed) this.view.invalidateStyle();
         if (e.affectsConfiguration("loafing")) {
           this.stopTimer();
           this.draw();
-        }
+        } else if (changed) refresh();
       }),
     );
   }

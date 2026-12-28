@@ -1,6 +1,6 @@
 # Loafing Reader · VS Code 插件版
 
-[下载 v0.1.3（VSIX）](https://github.com/RichardM95/Loafing-Reader/releases/download/vscode-v0.1.3/loafing-reader-0.1.3.vsix) · [项目主页](https://github.com/RichardM95/Loafing-Reader) · [Windows 桌面版](https://github.com/RichardM95/Loafing-Reader/tree/main/desktop)
+[下载 v0.1.4（VSIX）](https://github.com/RichardM95/Loafing-Reader/releases/download/vscode-v0.1.4/loafing-reader-0.1.4.vsix) · [项目主页](https://github.com/RichardM95/Loafing-Reader) · [Windows 桌面版](https://github.com/RichardM95/Loafing-Reader/tree/main/desktop)
 
 在 VS Code 里阅读本地 TXT 和 EPUB。插件可以单独使用，书架和阅读进度与桌面版分开保存。
 
@@ -60,6 +60,27 @@
 | 起始行 `loafing.row` | 第 3 行 | 1–100，仅影响固定可视行和多行注释 |
 | 多行显示行数 `loafing.lines` | 3 行 | 2–10 行，仅影响多行注释 |
 | 自动翻页间隔 `loafing.seconds` | 8 秒 | 1–600 秒 |
+
+### 阅读文字的颜色和字形
+
+固定可视行、跟随光标和多行注释会沿用编辑器字体，并跟随你设置的注释样式。没有自定义时，正文仍使用 CodeLens 的颜色和斜体。状态栏样式不变。
+
+例如，深色主题下想用浅灰色正体，可以在已有的 `editor.tokenColorCustomizations` 中合并下面的规则。这个设置也会改变真实注释的外观。浅色主题建议选深一些的颜色。
+
+```json
+{
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "scope": "comment",
+        "settings": { "foreground": "#D8DEE9", "fontStyle": "" }
+      }
+    ]
+  }
+}
+```
+
+只想改颜色可以用 `comments`。启用语义高亮时，匹配的语义注释规则会优先覆盖相应属性。切换主题或语言后自动更新。插件只能读取显式配置，无法完整还原主题内置样式或复杂的语法规则。
 
 ## 常见问题
 

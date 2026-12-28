@@ -1,4 +1,5 @@
 import * as v from "vscode";
+import { resolveStyle } from "./style";
 export const modes = {
   status: "状态栏",
   fixed: "固定可视行",
@@ -43,13 +44,35 @@ export function targets(
 }
 export class View {
   private bar = v.window.createStatusBarItem(v.StatusBarAlignment.Left, 100);
-  private style = v.window.createTextEditorDecorationType({
-    after: {
-      color: new v.ThemeColor("editorCodeLens.foreground"),
+  private readonly style = v.window.createTextEditorDecorationType({});
+  private cached?: {
+    document: v.TextDocument;
+    language: string;
+    after: v.ThemableDecorationAttachmentRenderOptions;
+  };
+  invalidateStyle() {
+    this.cached = undefined;
+  }
+  private attachment(document: v.TextDocument) {
+    const language = document.languageId;
+    if (this.cached?.document === document && this.cached.language === language)
+      return this.cached.after;
+    const editor = v.workspace.getConfiguration("editor", document);
+    const style = resolveStyle(
+      language,
+      v.workspace.getConfiguration("workbench", document).get("colorTheme", ""),
+      editor.get("tokenColorCustomizations"),
+      editor.get("semanticTokenColorCustomizations"),
+      editor.get("semanticHighlighting.enabled"),
+    );
+    const after = {
+      ...style,
+      color: style.color ?? new v.ThemeColor("editorCodeLens.foreground"),
       margin: "0 0 0 2em",
-      fontStyle: "italic",
-    },
-  });
+    };
+    this.cached = { document, language, after };
+    return after;
+  }
   private editor?: v.TextEditor;
   constructor() {
     this.bar.command = "loafing.next";
@@ -61,6 +84,7 @@ export class View {
     if (this.editor && v.window.visibleTextEditors.includes(this.editor))
       this.editor.setDecorations(this.style, []);
     this.editor = undefined;
+    this.invalidateStyle();
   }
   show(lines: string[], cfg: ReturnType<typeof settings>) {
     const e = v.window.activeTextEditor;
@@ -79,6 +103,7 @@ export class View {
       return false;
     }
     this.editor = e;
+    const after = this.attachment(e.document);
     const lang = e.document.languageId;
     const wrap = (x: string) =>
       ["python", "shellscript", "yaml", "ruby", "powershell"].includes(lang)
@@ -94,7 +119,7 @@ export class View {
         const end = e.document.lineAt(rows[i]).range.end;
         return {
           range: new v.Range(end, end),
-          renderOptions: { after: { contentText: wrap(line) } },
+          renderOptions: { after: { ...after, contentText: wrap(line) } },
         };
       }),
     );
