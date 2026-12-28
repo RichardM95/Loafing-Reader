@@ -1,6 +1,6 @@
 # Xiami Reader · 虾米阅读器 · VS Code 插件版
 
-[下载 v0.1.5（VSIX）](https://github.com/RichardM95/Xiami-Reader/releases/download/vscode-v0.1.5/xiami-reader-0.1.5.vsix) · [项目主页](https://github.com/RichardM95/Xiami-Reader) · [Windows 桌面版](https://github.com/RichardM95/Xiami-Reader/tree/main/desktop)
+[下载 v0.1.5（VSIX）](https://github.com/RichardM95/Xiami-Reader/releases/download/vscode-v0.1.5/xiami-reader-0.1.5.vsix) · [更新记录](CHANGELOG.md) · [项目主页](https://github.com/RichardM95/Xiami-Reader) · [Windows 桌面版](https://github.com/RichardM95/Xiami-Reader/tree/main/desktop)
 
 在 VS Code 或 TRAE CN 里阅读本地 TXT 和 EPUB。插件可以单独使用，书架和阅读进度与桌面版分开保存。
 
@@ -38,7 +38,7 @@
 
 使用代码注释阅读时，先打开文本或代码文件。正文看起来像注释，不会写入文件，也不会随代码一起复制。
 
-在设置中搜索 `loafing.position`，选择「固定可视行」或「跟随光标」。默认从第 3 个可见行开始。跟随光标时，正文从光标所在行开始。两种位置都默认显示 1 行，想一次多读几行，调大 `loafing.lines` 即可。
+在[阅读设置](#阅读设置)里，选择「固定可视行」会从第 3 个可见行开始显示，起始行可以调整。选择「跟随光标」时，正文从光标所在行开始。两种方式默认都显示 1 行，想一次多读几行，调大显示行数即可。
 
 ## 目录、搜索和翻页
 
@@ -53,16 +53,21 @@
 
 ## 阅读设置
 
-按 `Ctrl+,`（macOS 为 `⌘,`）打开 [VS Code 设置](https://code.visualstudio.com/docs/configure/settings)，搜索 `@ext:loafing-reader-local.loafing-reader`。
+在 VS Code 或 TRAE CN 中，按 `Ctrl+,`（macOS 为 `⌘,`）打开[用户设置](https://code.visualstudio.com/docs/configure/settings)。
+
+- **v0.1.6 起**，打开「扩展 → 虾米阅读器」，或搜索 `xiamiReader`。
+- **v0.1.5**，搜索 `loafing`。下表中的设置名使用 `loafing.` 前缀，例如 `loafing.lines`。
 
 | 设置 | 默认值 | 可调整范围 |
 | --- | --- | --- |
-| 阅读模式 `loafing.mode` | 状态栏 | 状态栏阅读、代码注释阅读 |
-| 注释位置 `loafing.position` | 固定可视行 | 固定可视行、跟随光标 |
-| 每行最多字数 `loafing.length` | 24 字 | 4–120 字，遇到原文换行会提前结束 |
-| 起始行 `loafing.row` | 第 3 行 | 1–100，仅用于固定可视行 |
-| 显示行数 `loafing.lines` | 1 行 | 1–20 行，仅用于代码注释阅读 |
-| 自动翻页间隔 `loafing.seconds` | 8 秒 | 1–600 秒 |
+| 阅读模式 `xiamiReader.mode` | 状态栏 | 状态栏阅读、代码注释阅读 |
+| 注释位置 `xiamiReader.position` | 固定可视行 | 固定可视行、跟随光标 |
+| 每行最多字数 `xiamiReader.length` | 24 字 | 4–120 字，遇到原文换行会提前结束 |
+| 起始行 `xiamiReader.row` | 第 3 行 | 1–100，仅用于固定可视行 |
+| 显示行数 `xiamiReader.lines` | 1 行 | 1–20 行，仅用于代码注释阅读 |
+| 自动翻页间隔 `xiamiReader.seconds` | 8 秒 | 1–600 秒 |
+
+**从 v0.1.5 升级**时，如果想沿用原来的设置，请在 `settings.json` 中把上表对应的旧键名改为新键名，保留原值。例如，把 `"loafing.lines": 5` 改为 `"xiamiReader.lines": 5`。不用修改 `keybindings.json`，书架和阅读进度也会保留。
 
 ### 阅读文字的颜色和字形
 

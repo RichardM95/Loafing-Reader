@@ -6,7 +6,7 @@ export const modes = {
 };
 export type Mode = keyof typeof modes;
 export function settings() {
-  const c = v.workspace.getConfiguration("loafing");
+  const c = v.workspace.getConfiguration("xiamiReader");
   const mode: Mode = c.get("mode") === "comment" ? "comment" : "status";
   const position = c.get("position") === "cursor" ? "cursor" : "fixed";
   const lines = c.get<number>("lines", 1);

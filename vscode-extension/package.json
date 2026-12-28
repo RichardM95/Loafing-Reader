@@ -3,7 +3,7 @@
   "displayName": "Xiami Reader · 虾米阅读器",
   "description": "本地 TXT 和 EPUB 阅读器，支持状态栏阅读和代码注释阅读，可固定显示或跟随光标。",
   "publisher": "loafing-reader-local",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "icon": "media/loafing-reader.ico",
   "engines": {
     "vscode": "^1.95.0"
@@ -103,9 +103,9 @@
       }
     ],
     "configuration": {
-      "title": "Xiami Reader",
+      "title": "虾米阅读器",
       "properties": {
-        "loafing.mode": {
+        "xiamiReader.mode": {
           "type": "string",
           "enum": [
             "status",
@@ -119,7 +119,7 @@
           "description": "阅读模式",
           "scope": "application"
         },
-        "loafing.position": {
+        "xiamiReader.position": {
           "type": "string",
           "enum": [
             "fixed",
@@ -133,7 +133,7 @@
           "description": "代码注释的显示位置。多行正文从这里向下显示。",
           "scope": "application"
         },
-        "loafing.length": {
+        "xiamiReader.length": {
           "type": "integer",
           "default": 24,
           "minimum": 4,
@@ -141,7 +141,7 @@
           "description": "每行最多显示的字符数",
           "scope": "application"
         },
-        "loafing.row": {
+        "xiamiReader.row": {
           "type": "integer",
           "default": 3,
           "minimum": 1,
@@ -149,7 +149,7 @@
           "description": "固定可视行时，从编辑器顶部数起的起始行号。",
           "scope": "application"
         },
-        "loafing.lines": {
+        "xiamiReader.lines": {
           "type": "integer",
           "default": 1,
           "minimum": 1,
@@ -157,7 +157,7 @@
           "description": "代码注释每页显示的行数。设为 1 时单行显示。",
           "scope": "application"
         },
-        "loafing.seconds": {
+        "xiamiReader.seconds": {
           "type": "integer",
           "default": 8,
           "minimum": 1,

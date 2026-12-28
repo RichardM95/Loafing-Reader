@@ -41,13 +41,13 @@ Xiami Reader 可以直接打开本地的 **TXT 和 EPUB** 文件。每本书的�
 
 [查看安装、快捷键、窗口找回与进度备份](desktop/README.md)
 
-### VS Code 插件版 · v0.1.5
+### VS Code 插件版
 
 正文默认显示在状态栏，点击文字就能翻到下一页。也可以在代码行尾以注释的形式阅读，正文不会写入文件。注释可以固定在可视区域，也可以跟随光标。默认显示 1 行，最多可设为 20 行。
 
 在编辑器里阅读时，正文会跟随你为注释设置的颜色、粗体、斜体和下划线。切换主题或修改设置后，样式会自动更新。
 
-[下载 VSIX 安装包](https://github.com/RichardM95/Xiami-Reader/releases/download/vscode-v0.1.5/xiami-reader-0.1.5.vsix) · [查看发布说明](https://github.com/RichardM95/Xiami-Reader/releases/tag/vscode-v0.1.5)
+[下载 v0.1.5 安装包（VSIX）](https://github.com/RichardM95/Xiami-Reader/releases/download/vscode-v0.1.5/xiami-reader-0.1.5.vsix) · [查看发布说明](https://github.com/RichardM95/Xiami-Reader/releases/tag/vscode-v0.1.5)
 
 VS Code 和 TRAE CN 共用同一个 `.vsix` 安装包。
 
@@ -55,6 +55,8 @@ VS Code 和 TRAE CN 共用同一个 `.vsix` 安装包。
 - **TRAE CN**：点击左侧的「扩展」，在扩展市场左上角点击「…」→「从 VSIX 安装…」。
 
 选中下载的 `.vsix` 文件，安装完成后按 `Alt+Shift+B` 打开书架。
+
+想调整阅读模式、显示行数或翻页间隔，按 `Ctrl+,` 打开设置。v0.1.5 搜索 `loafing`，从 v0.1.6 起搜索 `xiamiReader`，也可以直接打开「扩展 → 虾米阅读器」。
 
 [查看插件安装、两种阅读模式与改键方法](vscode-extension/README.md)
 

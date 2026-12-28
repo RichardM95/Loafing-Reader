@@ -97,7 +97,7 @@ export class Reader {
           "workbench.colorTheme",
         ].some((key) => e.affectsConfiguration(key));
         if (changed) this.view.invalidateStyle();
-        if (e.affectsConfiguration("loafing")) {
+        if (e.affectsConfiguration("xiamiReader")) {
           this.stopTimer();
           this.draw();
         } else if (changed) refresh();
@@ -367,7 +367,7 @@ export class Reader {
     );
     if (item)
       await v.workspace
-        .getConfiguration("loafing")
+        .getConfiguration("xiamiReader")
         .update("mode", item.mode, v.ConfigurationTarget.Global);
   }
   private async chapter() {
