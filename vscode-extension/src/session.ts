@@ -1,3 +1,4 @@
+import { Sync } from "./sync";
 import * as v from "vscode";
 import { basename, join } from "node:path";
 import { homedir } from "node:os";
@@ -10,6 +11,7 @@ type Entry = { book: Loaded; record: RecordItem };
 type Choice = v.QuickPickItem & { at?: number; uri?: string };
 export class Reader {
   private view = new View();
+  readonly sync: Sync;
   private library: Library;
   private current?: Entry;
   private hidden = false;
@@ -24,7 +26,25 @@ export class Reader {
   private active = false;
   private lastShape = "";
   constructor(ctx: v.ExtensionContext) {
-    this.library = new Library(ctx.globalState);
+    this.sync = new Sync(ctx.globalState, (books) => {
+      const c = this.current;
+      if (!c) return;
+      const remote = books.find((b) => b.uri === c.record.uri);
+      if (
+        !remote ||
+        remote.stamp !== c.record.stamp ||
+        remote.encoding !== c.record.encoding
+      ) {
+        this.close();
+      } else if (remote.at !== c.record.at) {
+        this.automatic = false;
+        this.stopTimer();
+        this.resetHistory();
+        c.record.at = align(c.book.text, remote.at);
+        this.draw();
+      }
+    });
+    this.library = new Library(ctx.globalState, (a, b) => this.sync.edit(a, b));
     const cmds: Record<string, () => unknown> = {
       shelf: () => this.shelf(),
       exportShelf: () => this.exportShelf(),
@@ -42,8 +62,10 @@ export class Reader {
     };
     for (const [name, run] of Object.entries(cmds)) {
       // Keep existing command IDs so user keybindings still work.
-      const prefix = name === "exportShelf" || name === "importShelf"
-        ? "xiamiReader." : "loafing.";
+      const prefix =
+        name === "exportShelf" || name === "importShelf"
+          ? "xiamiReader."
+          : "loafing.";
       ctx.subscriptions.push(
         v.commands.registerCommand(prefix + name, () => {
           if (["hide", "close"].includes(name)) return run();
@@ -180,6 +202,7 @@ export class Reader {
   }
   dispose() {
     this.close();
+    this.sync.dispose();
     this.view.dispose();
   }
   private toggleAuto() {
@@ -288,15 +311,19 @@ export class Reader {
     const books = this.library.list();
     await writeShelf(file.fsPath, books);
     if (id === this.epoch)
-      void v.window.showInformationMessage(`已导出 ${books.length} 条阅读记录，不含书籍正文。`);
+      void v.window.showInformationMessage(
+        `已导出 ${books.length} 条阅读记录，不含书籍正文。`,
+      );
   }
   private async importShelf() {
     const id = this.epoch;
-    const file = (await v.window.showOpenDialog({
-      title: "导入书架和阅读进度",
-      canSelectMany: false,
-      filters: { 书架备份: ["json"] },
-    }))?.[0];
+    const file = (
+      await v.window.showOpenDialog({
+        title: "导入书架和阅读进度",
+        canSelectMany: false,
+        filters: { 书架备份: ["json"] },
+      })
+    )?.[0];
     if (!file || id !== this.epoch) return;
     if (file.scheme !== "file") throw Error("请选择本地文件。");
     const books = await readShelf(file.fsPath);
@@ -306,8 +333,8 @@ export class Reader {
       return;
     }
     const local = this.library.list();
-    const paths = new Set(books.map(b => b.uri));
-    const conflicts = local.filter(b => paths.has(b.uri)).length;
+    const paths = new Set(books.map((b) => b.uri));
+    const conflicts = local.filter((b) => paths.has(b.uri)).length;
     const answer = await v.window.showInformationMessage(
       `备份有 ${books.length} 本书，其中 ${conflicts} 本与本机路径相同。其他书籍会保留。`,
       { modal: true },
@@ -324,7 +351,9 @@ export class Reader {
       this.resetHistory();
     }
     if (id === this.epoch)
-      void v.window.showInformationMessage("书架已合并，打开书架即可继续阅读。");
+      void v.window.showInformationMessage(
+        "书架已合并，打开书架即可继续阅读。",
+      );
   }
   private async shelf() {
     const id = this.epoch;
@@ -353,7 +382,9 @@ export class Reader {
         this.automatic = false;
         this.draw();
       }
-      void this.library.remove(item.uri);
+      void this.library.remove(item.uri).catch(() => {
+        if (!this.hidden) void v.window.showWarningMessage("书架更改未能保存");
+      });
       q.items = q.items.filter((i) => i !== item);
     });
     const item = await this.show<Choice>(q, (done) =>
@@ -377,10 +408,18 @@ export class Reader {
   private async open(uri: v.Uri, override?: string) {
     if (uri.scheme !== "file") throw Error("请选择本地文件");
     const id = this.epoch;
-    const old = this.library.list().find((item) => item.uri === uri.toString());
+    let old = this.library.list().find((item) => item.uri === uri.toString());
     const encoding = override ?? old?.encoding ?? "auto";
     const book = await this.library.load(uri, encoding);
     if (id !== this.epoch) return;
+    if (!override) {
+      const latest = this.library
+        .list()
+        .find((item) => item.uri === uri.toString());
+      if (old && !latest) return;
+      if (latest && latest.encoding !== encoding) return;
+      old = latest;
+    }
     let at = old?.at ?? 0;
     if (old && old.stamp !== book.stamp) {
       const answer = await this.pick("文件已变化，选择起点", [

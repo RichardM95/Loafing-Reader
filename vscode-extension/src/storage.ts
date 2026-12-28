@@ -10,24 +10,29 @@ export type RecordItem = {
 };
 export type Loaded = Book & { stamp: string };
 export class Library {
-  constructor(private state: v.Memento) {}
+  constructor(
+    private state: v.Memento,
+    private edit: (
+      before: RecordItem[],
+      after: RecordItem[],
+    ) => Promise<void> | undefined,
+  ) {}
   list() {
     return this.state.get<RecordItem[]>("shelf", []);
   }
   replace(books: RecordItem[]) {
-    return this.state.update("shelf", books);
+    const old = this.list();
+    const saved = this.state.update("shelf", books);
+    return Promise.all([saved, this.edit(old, books)]);
   }
   save(item: RecordItem) {
-    return this.state.update("shelf", [
+    return this.replace([
       { ...item },
       ...this.list().filter((r) => r.uri !== item.uri),
     ]);
   }
   remove(uri: string) {
-    return this.state.update(
-      "shelf",
-      this.list().filter((r) => r.uri !== uri),
-    );
+    return this.replace(this.list().filter((r) => r.uri !== uri));
   }
   private worker?: Worker;
   cancel() {

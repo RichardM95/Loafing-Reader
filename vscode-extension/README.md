@@ -1,6 +1,6 @@
 # Xiami Reader · 虾米阅读器 · VS Code 插件版
 
-[下载 v0.1.7（VSIX）](https://github.com/RichardM95/Xiami-Reader/releases/download/vscode-v0.1.7/xiami-reader-0.1.7.vsix) · [发布说明](https://github.com/RichardM95/Xiami-Reader/releases/tag/vscode-v0.1.7) · [更新记录](https://github.com/RichardM95/Xiami-Reader/blob/main/vscode-extension/CHANGELOG.md) · [项目主页](https://github.com/RichardM95/Xiami-Reader) · [Windows 桌面版](https://github.com/RichardM95/Xiami-Reader/tree/main/desktop)
+[下载 v0.1.8（VSIX）](https://github.com/RichardM95/Xiami-Reader/releases/download/vscode-v0.1.8/xiami-reader-0.1.8.vsix) · [发布说明](https://github.com/RichardM95/Xiami-Reader/releases/tag/vscode-v0.1.8) · [更新记录](https://github.com/RichardM95/Xiami-Reader/blob/main/vscode-extension/CHANGELOG.md) · [项目主页](https://github.com/RichardM95/Xiami-Reader) · [Windows 桌面版](https://github.com/RichardM95/Xiami-Reader/tree/main/desktop)
 
 在 VS Code 或 TRAE CN 里阅读本地 TXT 和 EPUB。插件可以单独使用，书架和阅读进度与桌面版分开保存。
 
@@ -14,13 +14,31 @@
 
 下次在书架里输入书名或路径的一部分，选中书籍按 `Enter` 即可续读。按 `Esc` 取消选择。
 
+## 自动同步
+
+从 v0.1.8 起，同一台电脑上的 VS Code 和 TRAE CN 默认共用书架、阅读进度和阅读设置。两边都装好新版后，在一边翻页，另一边打开同一本书就能接着读。两边同时读同一本书时，以最后保存的位置为准。收到另一边的新进度后，本窗口会暂停自动翻页。
+
+首次同步会先备份各自的书架和阅读设置，再合并书架。同一本书已有共享进度时，保留共享进度。首次接入 TRAE CN 时，以它的阅读设置为准。此后在哪边修改都可以。
+
+打开设置，搜索 `xiamiReader.sync`。
+
+| 设置 | 用法 |
+| --- | --- |
+| `xiamiReader.sync.enabled` | 默认开启。关闭后，该编辑器使用自己的本地副本。 |
+| `xiamiReader.sync.settings` | 默认开启。关闭后仍同步书架和进度，阅读设置各自保留。 |
+| `xiamiReader.sync.directory` | 留空使用用户目录下的 `.xiami-reader`。也可以在两边填写同一个专用文件夹的绝对路径。 |
+
+同步的阅读设置包括阅读模式、注释位置、每行字数、起始行、显示行数和自动翻页间隔。主题、字体、注释样式、快捷键和同步开关由各自的编辑器管理。
+
+同步目录里的 `shelf.json` 保存书籍路径和进度，`settings.json` 保存阅读参数，首次备份在 `backups` 中。同步不复制小说正文，也不需要联网。重新开启同步时会读取共享记录，若想保留独立阅读期间的进度，请先导出备份。
+
 ## 备份书架和阅读进度
 
 按 `F1`，搜索「Xiami Reader」，选择「导出书架和阅读进度」，保存为 JSON 文件。恢复时选择「导入书架和阅读进度」，打开备份文件并确认。
 
 导入会合并书架。本机独有的书会保留，路径相同的书可以选择保留本机进度或使用备份进度。若替换了正在读的书的进度，请从书架重新打开。
 
-备份包含本地书籍路径、阅读位置、编码和文件标记，不包含正文或编辑器设置。换电脑时请另行复制原书，保持路径一致。VS Code 和 TRAE CN 各自保存进度，建议分开备份。
+备份包含本地书籍路径、阅读位置、编码和文件标记，不包含正文或编辑器设置。换电脑时请另行复制原书，保持路径一致。关闭自动同步后，建议在两边分别备份。
 
 **从 v0.1.6 升级**时请注意，v0.1.7 的插件标识符改为 `xiami-reader.xiami-reader`。旧版没有导出命令，新版无法直接读取旧书架。建议先在旧版记下书籍路径和当前段落，再禁用旧版。安装新版后重新打开原书，用「全文搜索」找到该段落，核对进度后再卸载旧版。两版共用快捷键，请勿同时启用。
 
@@ -122,4 +140,4 @@
 
 ### 从书架移除书籍会删除文件吗？
 
-不会。点击垃圾桶只会移除书架记录和这本书的阅读进度。切换项目不影响续读，但多个窗口同时读同一本书时，进度不会实时合并。
+不会。点击垃圾桶只会移除书架记录和这本书的阅读进度。开启同步后，另一端也会移除这条记录。

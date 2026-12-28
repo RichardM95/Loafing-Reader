@@ -3,7 +3,7 @@
   "displayName": "Xiami Reader · 虾米阅读器",
   "description": "本地 TXT 和 EPUB 阅读器，支持状态栏阅读和代码注释阅读，可固定显示或跟随光标。",
   "publisher": "xiami-reader",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "icon": "media/loafing-reader.ico",
   "engines": {
     "vscode": "^1.95.0"
@@ -11,6 +11,7 @@
   "categories": [
     "Other"
   ],
+  "activationEvents": ["onStartupFinished"],
   "main": "./dist/extension.js",
   "extensionKind": [
     "ui"
@@ -115,6 +116,24 @@
     "configuration": {
       "title": "虾米阅读器",
       "properties": {
+        "xiamiReader.sync.enabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "在本机同步书架和阅读进度。关闭后只使用本地副本。"
+        },
+        "xiamiReader.sync.settings": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "同步阅读模式、显示位置、字数、行数、起始行和翻页间隔。"
+        },
+        "xiamiReader.sync.directory": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "同步目录的绝对路径。留空使用用户目录下的 .xiami-reader。请选择专用目录。"
+        },
         "xiamiReader.mode": {
           "type": "string",
           "enum": [
