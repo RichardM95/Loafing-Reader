@@ -45,6 +45,8 @@ Loafing Reader 可以直接打开本地的 **TXT 和 EPUB** 文件。每本书�
 
 正文默认显示在状态栏，点击文字就能翻到下一页。也可以在代码行尾以注释的形式阅读，正文不会写入文件。
 
+在编辑器里阅读时，正文会跟随你为注释设置的颜色、粗体、斜体和下划线。切换主题或修改设置后，样式会自动更新。
+
 [下载 VSIX 安装包](https://github.com/RichardM95/Loafing-Reader/releases/download/vscode-v0.1.4/loafing-reader-0.1.4.vsix) · [查看发布说明](https://github.com/RichardM95/Loafing-Reader/releases/tag/vscode-v0.1.4)
 
 在 VS Code 的「扩展」面板右上角点击「…」→「从 VSIX 安装…」，选中下载的 `.vsix` 文件。安装完成后，按 `Alt+Shift+B` 打开书架。
