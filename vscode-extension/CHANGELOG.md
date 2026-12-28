@@ -3,7 +3,7 @@
 ## v0.1.6
 
 - 在设置中打开「扩展 → 虾米阅读器」，或搜索 `xiamiReader`，即可找到全部阅读设置。
-- 六项阅读设置的前缀由 `loafing.` 改为 `xiamiReader.`。旧设置不会自动迁移，想保留原值可按[阅读设置](README.md#阅读设置)中的示例修改。
+- 六项阅读设置的前缀由 `loafing.` 改为 `xiamiReader.`。旧设置不会自动迁移，想保留原值可按[阅读设置](https://github.com/RichardM95/Xiami-Reader/blob/main/vscode-extension/README.md#阅读设置)中的示例修改。
 - 快捷键命令、书架和阅读进度保持不变。
 
 ## v0.1.5

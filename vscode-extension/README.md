@@ -1,6 +1,6 @@
 # Xiami Reader · 虾米阅读器 · VS Code 插件版
 
-[下载 v0.1.5（VSIX）](https://github.com/RichardM95/Xiami-Reader/releases/download/vscode-v0.1.5/xiami-reader-0.1.5.vsix) · [更新记录](CHANGELOG.md) · [项目主页](https://github.com/RichardM95/Xiami-Reader) · [Windows 桌面版](https://github.com/RichardM95/Xiami-Reader/tree/main/desktop)
+[下载 v0.1.6（VSIX）](https://github.com/RichardM95/Xiami-Reader/releases/download/vscode-v0.1.6/xiami-reader-0.1.6.vsix) · [更新记录](https://github.com/RichardM95/Xiami-Reader/blob/main/vscode-extension/CHANGELOG.md) · [项目主页](https://github.com/RichardM95/Xiami-Reader) · [Windows 桌面版](https://github.com/RichardM95/Xiami-Reader/tree/main/desktop)
 
 在 VS Code 或 TRAE CN 里阅读本地 TXT 和 EPUB。插件可以单独使用，书架和阅读进度与桌面版分开保存。
 

@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/RichardM95/Xiami-Reader/releases/download/v0.2.0/Loafing-Reader-win64.zip">下载 Windows 64 位版</a> ·
   <a href="https://github.com/RichardM95/Xiami-Reader/releases/download/v0.2.0/Loafing-Reader-win32.zip">下载 Windows 32 位版</a> ·
-  <a href="https://github.com/RichardM95/Xiami-Reader/releases/download/vscode-v0.1.5/xiami-reader-0.1.5.vsix">下载 VS Code 插件</a> ·
+  <a href="https://github.com/RichardM95/Xiami-Reader/releases/download/vscode-v0.1.6/xiami-reader-0.1.6.vsix">下载 VS Code 插件</a> ·
   <a href="https://github.com/RichardM95/Xiami-Reader/releases">全部版本</a>
 </p>
 
@@ -47,7 +47,7 @@ Xiami Reader 可以直接打开本地的 **TXT 和 EPUB** 文件。每本书的�
 
 在编辑器里阅读时，正文会跟随你为注释设置的颜色、粗体、斜体和下划线。切换主题或修改设置后，样式会自动更新。
 
-[下载 v0.1.5 安装包（VSIX）](https://github.com/RichardM95/Xiami-Reader/releases/download/vscode-v0.1.5/xiami-reader-0.1.5.vsix) · [查看发布说明](https://github.com/RichardM95/Xiami-Reader/releases/tag/vscode-v0.1.5)
+[下载 v0.1.6 安装包（VSIX）](https://github.com/RichardM95/Xiami-Reader/releases/download/vscode-v0.1.6/xiami-reader-0.1.6.vsix) · [查看发布说明](https://github.com/RichardM95/Xiami-Reader/releases/tag/vscode-v0.1.6)
 
 VS Code 和 TRAE CN 共用同一个 `.vsix` 安装包。
 
