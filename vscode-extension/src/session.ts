@@ -1,8 +1,10 @@
 import * as v from "vscode";
-import { basename } from "node:path";
+import { basename, join } from "node:path";
+import { homedir } from "node:os";
 import { View, modes, settings, Mode } from "./views";
 import { Library, Loaded, RecordItem } from "./storage";
 import { page, previous, search, align } from "./reader";
+import { mergeShelf, readShelf, writeShelf } from "./backup";
 
 type Entry = { book: Loaded; record: RecordItem };
 type Choice = v.QuickPickItem & { at?: number; uri?: string };
@@ -25,6 +27,8 @@ export class Reader {
     this.library = new Library(ctx.globalState);
     const cmds: Record<string, () => unknown> = {
       shelf: () => this.shelf(),
+      exportShelf: () => this.exportShelf(),
+      importShelf: () => this.importShelf(),
       chapter: () => this.chapter(),
       search: () => this.find(),
       jump: () => this.jump(),
@@ -37,8 +41,11 @@ export class Reader {
       close: () => this.close(),
     };
     for (const [name, run] of Object.entries(cmds)) {
+      // Keep existing command IDs so user keybindings still work.
+      const prefix = name === "exportShelf" || name === "importShelf"
+        ? "xiamiReader." : "loafing.";
       ctx.subscriptions.push(
-        v.commands.registerCommand("loafing." + name, () => {
+        v.commands.registerCommand(prefix + name, () => {
           if (["hide", "close"].includes(name)) return run();
           if (this.hidden || this.busy) return;
           if (["next", "prev", "auto"].includes(name)) return run();
@@ -268,6 +275,56 @@ export class Reader {
         done(value);
       }),
     );
+  }
+  private async exportShelf() {
+    const id = this.epoch;
+    const file = await v.window.showSaveDialog({
+      title: "导出书架和阅读进度",
+      defaultUri: v.Uri.file(join(homedir(), "xiami-reader-shelf.json")),
+      filters: { 书架备份: ["json"] },
+    });
+    if (!file || id !== this.epoch) return;
+    if (file.scheme !== "file") throw Error("请选择本地文件。");
+    const books = this.library.list();
+    await writeShelf(file.fsPath, books);
+    if (id === this.epoch)
+      void v.window.showInformationMessage(`已导出 ${books.length} 条阅读记录，不含书籍正文。`);
+  }
+  private async importShelf() {
+    const id = this.epoch;
+    const file = (await v.window.showOpenDialog({
+      title: "导入书架和阅读进度",
+      canSelectMany: false,
+      filters: { 书架备份: ["json"] },
+    }))?.[0];
+    if (!file || id !== this.epoch) return;
+    if (file.scheme !== "file") throw Error("请选择本地文件。");
+    const books = await readShelf(file.fsPath);
+    if (id !== this.epoch) return;
+    if (!books.length) {
+      void v.window.showInformationMessage("备份中没有阅读记录。");
+      return;
+    }
+    const local = this.library.list();
+    const paths = new Set(books.map(b => b.uri));
+    const conflicts = local.filter(b => paths.has(b.uri)).length;
+    const answer = await v.window.showInformationMessage(
+      `备份有 ${books.length} 本书，其中 ${conflicts} 本与本机路径相同。其他书籍会保留。`,
+      { modal: true },
+      ...(conflicts ? ["保留本机进度", "使用备份进度"] : ["导入"]),
+    );
+    if (!answer || id !== this.epoch) return;
+    if (JSON.stringify(local) !== JSON.stringify(this.library.list()))
+      throw Error("书架已变化，请重新导入。");
+    const preferBackup = answer === "使用备份进度";
+    await this.library.replace(mergeShelf(local, books, preferBackup));
+    if (preferBackup && this.current && paths.has(this.current.record.uri)) {
+      this.current = undefined;
+      this.automatic = false;
+      this.resetHistory();
+    }
+    if (id === this.epoch)
+      void v.window.showInformationMessage("书架已合并，打开书架即可继续阅读。");
   }
   private async shelf() {
     const id = this.epoch;

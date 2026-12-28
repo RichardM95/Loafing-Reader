@@ -1,9 +1,9 @@
 {
-  "name": "loafing-reader",
+  "name": "xiami-reader",
   "displayName": "Xiami Reader · 虾米阅读器",
   "description": "本地 TXT 和 EPUB 阅读器，支持状态栏阅读和代码注释阅读，可固定显示或跟随光标。",
-  "publisher": "loafing-reader-local",
-  "version": "0.1.6",
+  "publisher": "xiami-reader",
+  "version": "0.1.7",
   "icon": "media/loafing-reader.ico",
   "engines": {
     "vscode": "^1.95.0"
@@ -24,6 +24,16 @@
   },
   "contributes": {
     "commands": [
+      {
+        "command": "xiamiReader.exportShelf",
+        "title": "导出书架和阅读进度",
+        "category": "Xiami Reader"
+      },
+      {
+        "command": "xiamiReader.importShelf",
+        "title": "导入书架和阅读进度",
+        "category": "Xiami Reader"
+      },
       {
         "command": "loafing.shelf",
         "title": "书架与导入",

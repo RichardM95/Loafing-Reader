@@ -1,6 +1,6 @@
 # Xiami Reader · 虾米阅读器 · VS Code 插件版
 
-[下载 v0.1.6（VSIX）](https://github.com/RichardM95/Xiami-Reader/releases/download/vscode-v0.1.6/xiami-reader-0.1.6.vsix) · [更新记录](https://github.com/RichardM95/Xiami-Reader/blob/main/vscode-extension/CHANGELOG.md) · [项目主页](https://github.com/RichardM95/Xiami-Reader) · [Windows 桌面版](https://github.com/RichardM95/Xiami-Reader/tree/main/desktop)
+[下载 v0.1.7（VSIX）](https://github.com/RichardM95/Xiami-Reader/releases/download/vscode-v0.1.7/xiami-reader-0.1.7.vsix) · [发布说明](https://github.com/RichardM95/Xiami-Reader/releases/tag/vscode-v0.1.7) · [更新记录](https://github.com/RichardM95/Xiami-Reader/blob/main/vscode-extension/CHANGELOG.md) · [项目主页](https://github.com/RichardM95/Xiami-Reader) · [Windows 桌面版](https://github.com/RichardM95/Xiami-Reader/tree/main/desktop)
 
 在 VS Code 或 TRAE CN 里阅读本地 TXT 和 EPUB。插件可以单独使用，书架和阅读进度与桌面版分开保存。
 
@@ -13,6 +13,16 @@
 3. 正文默认显示在底部状态栏。**点击正文就能翻到下一页。**
 
 下次在书架里输入书名或路径的一部分，选中书籍按 `Enter` 即可续读。按 `Esc` 取消选择。
+
+## 备份书架和阅读进度
+
+按 `F1`，搜索「Xiami Reader」，选择「导出书架和阅读进度」，保存为 JSON 文件。恢复时选择「导入书架和阅读进度」，打开备份文件并确认。
+
+导入会合并书架。本机独有的书会保留，路径相同的书可以选择保留本机进度或使用备份进度。若替换了正在读的书的进度，请从书架重新打开。
+
+备份包含本地书籍路径、阅读位置、编码和文件标记，不包含正文或编辑器设置。换电脑时请另行复制原书，保持路径一致。VS Code 和 TRAE CN 各自保存进度，建议分开备份。
+
+**从 v0.1.6 升级**时请注意，v0.1.7 的插件标识符改为 `xiami-reader.xiami-reader`。旧版没有导出命令，新版无法直接读取旧书架。建议先在旧版记下书籍路径和当前段落，再禁用旧版。安装新版后重新打开原书，用「全文搜索」找到该段落，核对进度后再卸载旧版。两版共用快捷键，请勿同时启用。
 
 ## 快捷键
 

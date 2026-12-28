@@ -14,6 +14,9 @@ export class Library {
   list() {
     return this.state.get<RecordItem[]>("shelf", []);
   }
+  replace(books: RecordItem[]) {
+    return this.state.update("shelf", books);
+  }
   save(item: RecordItem) {
     return this.state.update("shelf", [
       { ...item },
